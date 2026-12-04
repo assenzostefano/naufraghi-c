@@ -1,0 +1,5 @@
+[] Lista dinamica dei naufraghi (aggiunta, rimozione, nomi univoci con contatore mai riusato)
+[] Magazzino e fase di Sera (consumo in ordine di arrivo, perdita salute, morte, effetti degli attrezzi)
+[] Ciclo dei giorni, GAME OVER, vittoria
+[] Menu dell'Accampamento e collegamento dei moduli (main)
+[] Raccolta risorse (Tabella 1) e Riposa
