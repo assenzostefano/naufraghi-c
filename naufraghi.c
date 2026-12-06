@@ -46,7 +46,8 @@ bool aggiungi_naufrago(Squadra *s, int salute) {
 }
 
 bool rimuovi_naufrago(Squadra *s, int identificativo) {
-    if (s == NULL || s->testa == NULL) { // s == NULL (Non abbiamo una squadra valida), s->testa == NULL (La squadra esiste ma non ci sono naufraghi)
+    if (s == NULL || s->testa == NULL) {
+        // s == NULL (Non abbiamo una squadra valida), s->testa == NULL (La squadra esiste ma non ci sono naufraghi)
         return false;
     }
 
@@ -120,7 +121,10 @@ bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
         bool consumo = consuma_risorse_naufrago(p, corrente);
 
         if (!consumo) {
-            rimuovi_naufrago(s, corrente->identificativo);
+            bool rimozione = rimuovi_naufrago(s, corrente->identificativo);
+            if (!rimozione) {
+                return false;
+            }
         }
 
         corrente = successivo;
