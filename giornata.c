@@ -5,13 +5,8 @@
 #include <stdlib.h>
 
 bool fase_sera(Partita *p) {
-    if (p == NULL) {
-        return false;
-    }
-
-    if (p->stato_partita != PARTITA_IN_CORSO) {
-        return false;
-    }
+    if (p == NULL) return false;
+    if (p->stato_partita != PARTITA_IN_CORSO) return false;
 
     if (p->squadra.numero_naufraghi == 0) { // verificare se la squadra è vuota
         p->stato_partita = PARTITA_PERSA;
@@ -24,9 +19,8 @@ bool fase_sera(Partita *p) {
     */
     bool consumo_squadra = gestisci_consumo_squadra(&p->magazzino, &p->squadra, &p->attrezzi);
 
-    if (consumo_squadra == false) {
-        return false;
-    }
+    if (consumo_squadra == false) return false;
+
 
     if (p->squadra.numero_naufraghi == 0) {
         p->stato_partita = PARTITA_PERSA;
@@ -50,9 +44,8 @@ bool scelta_naufrago(Squadra *s) {
 }
 
 bool gestisci_spedizione(Squadra *s) {
-    if (s == NULL) {
-        return NULL;
-    }
+    if (s == NULL) return NULL;
+
 
     /* TODO:
      * [] chiede al giocatore quale scegliere;

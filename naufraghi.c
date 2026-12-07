@@ -14,18 +14,12 @@ void inizializza_squadra(Squadra *p) {
 }
 
 bool aggiungi_naufrago(Squadra *s, int salute) {
-    if (s == NULL) {
-        return false;
-    }
+    if (s == NULL) return false;
 
-    if (salute > 10 || salute < 0) {
-        return false;
-    }
+    if (salute > 10 || salute < 0) return false;
 
     Naufrago *n = malloc(sizeof(Naufrago));
-    if (n == NULL) {
-        return false;
-    }
+    if (n == NULL) return false;
 
     n->identificativo = s->prossimo_naufrago;
     n->salute = salute;
@@ -46,10 +40,8 @@ bool aggiungi_naufrago(Squadra *s, int salute) {
 }
 
 bool rimuovi_naufrago(Squadra *s, int identificativo) {
-    if (s == NULL || s->testa == NULL) {
-        // s == NULL (Non abbiamo una squadra valida), s->testa == NULL (La squadra esiste ma non ci sono naufraghi)
-        return false;
-    }
+    // s == NULL (Non abbiamo una squadra valida), s->testa == NULL (La squadra esiste ma non ci sono naufraghi)
+    if (s == NULL || s->testa == NULL) return false;
 
     Naufrago *corrente = s->testa; // Naufrago che stiamo controllando
     Naufrago *precedente = NULL; // Naufrago precedente a quello corrente
@@ -59,9 +51,7 @@ bool rimuovi_naufrago(Squadra *s, int identificativo) {
         corrente = corrente->next; // Sposta corrente al prossimo naufrago
     }
 
-    if (corrente == NULL) { // Controlla se siamo a fine lista, quindi non è stato trovato
-        return false;
-    }
+    if (corrente == NULL) return false; // Controlla se siamo a fine lista, quindi non è stato trovato
 
     if (precedente == NULL) { // Se V allora elimina il primo naufrago
         s->testa = corrente->next; // Aggiorna la testa puntandola al successivo corrente
@@ -94,25 +84,15 @@ static bool consuma_risorse_naufrago(Magazzino *p, Naufrago *n) { // PRIVATE
     if (n->salute < 0) {
         n->salute = 0;
     }
-    if (n->salute == 0) {
-        return false; // DEAD
-    }
+    if (n->salute == 0) return false; // DEAD
 
     return true; // VIVO
 }
 
 bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
-    if (p == NULL) {
-        return false;
-    }
-
-    if (s == NULL) {
-        return false;
-    }
-
-    if (a == NULL) {
-        return false;
-    }
+    if (p == NULL) return false;
+    if (s == NULL) return false;
+    if (a == NULL) return false;
 
     Naufrago *corrente = s->testa;
 
@@ -122,11 +102,8 @@ bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
 
         if (!consumo) {
             bool rimozione = rimuovi_naufrago(s, corrente->identificativo);
-            if (!rimozione) {
-                return false;
-            }
+            if (!rimozione) return false;
         }
-
         corrente = successivo;
     }
 
@@ -142,9 +119,7 @@ bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
 }
 
 Candidato * lista_naufraghi_spedizione(Squadra *s) {
-    if (s == NULL) {
-        return NULL;
-    }
+    if (s == NULL) return NULL;
 
     Candidato *testa = NULL;
     Candidato *coda = NULL;
