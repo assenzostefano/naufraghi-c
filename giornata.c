@@ -2,6 +2,7 @@
 #include "naufraghi.h"
 
 #include <stddef.h>
+#include <stdlib.h>
 
 bool fase_sera(Partita *p) {
     if (p == NULL) {
@@ -40,4 +41,23 @@ bool fase_sera(Partita *p) {
     p->giorno++; // se la partita continua, avanzare il giorno
 
     return true;
+}
+
+bool scelta_naufrago(Squadra *s) {
+
+    // TODO
+    return true;
+}
+
+bool gestisci_spedizione(Squadra *s) {
+    if (s == NULL) {
+        return NULL;
+    }
+
+    /* TODO:
+     * [] chiede al giocatore quale scegliere;
+     * [] restituisce il naufrago selezionato, oppure indica che non è stato possibile scegliere (per esempio, nessuno è idoneo o l’input non è valido).
+    */
+
+
 }

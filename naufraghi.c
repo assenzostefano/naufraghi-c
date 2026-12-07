@@ -140,3 +140,41 @@ bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
 
     return true;
 }
+
+Candidato * lista_naufraghi_spedizione(Squadra *s) {
+    if (s == NULL) {
+        return NULL;
+    }
+
+    Candidato *testa = NULL;
+    Candidato *coda = NULL;
+    Naufrago *corrente = s->testa;
+
+    while (corrente != NULL) {
+        Naufrago *successivo = corrente->next;
+        if (corrente->salute >= 3) {
+            Candidato *nuovo = malloc(sizeof *nuovo);
+            if (nuovo == NULL) {
+                while (testa != NULL) {
+                    Candidato *ca_successivo = testa->next;
+                    free(testa);
+                    testa = ca_successivo;
+                }
+                return NULL;
+            }
+            nuovo->next = NULL;
+            nuovo->naufrago = corrente;
+
+            if (testa == NULL) {
+                testa = nuovo;
+                coda = nuovo;
+            } else {
+                coda->next = nuovo;
+                coda = nuovo;
+            }
+        }
+        corrente = successivo;
+    }
+
+    return testa;
+}
