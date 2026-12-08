@@ -73,22 +73,49 @@ static void controlla_tentativo(const int segreto[], const int utente[], int *po
     }
 }
 
-bool missione_faro(Partita *p) {
-    if (genera_combinazione_faro(p) == false) return false;
+static bool input_utente(int *input) {
+    int risultato = scanf("%d", input);
 
-    if (p->tentativi >= 8) {
-        consuma_legna(&p->magazzino, 10);
-        p->tentativi = 0;
-        // TODO: Aggiungere GAMEOVER in caso manca la legna
+    if (risultato == 1) {
+        return true;
+    }
+
+    if (risultato == EOF) {
         return false;
     }
 
-    int numeri_utente[4];
-    for (int i = 0; i < 3; i++) {
-        printf("Inserire numero: \n");
-        scanf("%d", &numeri_utente[i]);
+    int carattere;
+    while ((carattere = getchar()) != '\n' && carattere != EOF) {
     }
 
+    return true;
+}
+
+static bool output_numeri(int numeri_utente[4]) {
+    for (int i = 0; i < 4; i++) {
+        int input;
+
+        while (true) {
+            printf("Inserire numero:\n");
+
+            if (!input_utente(&input)) {
+                printf("Input terminato. Missione interrotta.\n");
+                return false;
+            }
+
+            if (input >= 1 && input <= 9) {
+                break;
+            }
+
+            printf("Inserisci un numero da 1 a 9.\n");
+        }
+        numeri_utente[i] = input;
+    }
+
+    return true;
+}
+
+static bool sequenza_indovinata(Partita *p, int numeri_utente[4]) {
     // TODO: Da rivedere
     int giusti_posto_giusto = 0;
     int giusti_posto_sbagliato = 0;
@@ -96,11 +123,33 @@ bool missione_faro(Partita *p) {
 
     if (giusti_posto_giusto == 4) {
         printf("Hai indovinato tutti i numeri nell'ordine esatto!\n");
+        p->stato_partita = PARTITA_VINTA;
+        return true;
     } else {
         printf("Numeri giusti al posto giusto: %d\n", giusti_posto_giusto);
         printf("Numeri giusti al posto sbagliato: %d\n", giusti_posto_sbagliato);
+        printf("La ruggine resiste ancora.\n");
     }
-    p->tentativi++; // Nuovo tentativo
 
+    return false;
+}
+
+bool missione_faro(Partita *p) {
+    if (p == NULL) return false;
+    if (genera_combinazione_faro(p) == false) return false;
+
+    int numeri_utente[4];
+
+    if (!output_numeri(numeri_utente)) {
+        return false;
+    }
+    for (int i = 0; i < 8; i++) {
+        output_numeri(numeri_utente);
+
+        if (sequenza_indovinata(p, numeri_utente)) return true; // VINTO!
+    }
+
+    if (consuma_legna(&p->magazzino, 10) == false) return false;
+    p->tentativi = 0;
     return true;
 }

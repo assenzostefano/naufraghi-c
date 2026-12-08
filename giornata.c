@@ -4,6 +4,13 @@
 #include <stddef.h>
 #include <stdlib.h>
 
+/* TODO:
+ * [ ] Aggiungere le azioni al menu dell’accampamento.
+ * [ ] Implementare la raccolta seguendo la Tabella 1 del regolamento.
+ * [ ] Implementare Riposa e i suoi effetti.
+ * [ ] Collegare entrambe le azioni alla fase di Sera quando richiesto dalle regole.
+*/
+
 bool fase_sera(Partita *p) {
     if (p == NULL) return false;
     if (p->stato_partita != PARTITA_IN_CORSO) return false;
@@ -39,18 +46,25 @@ bool fase_sera(Partita *p) {
 
 bool scelta_naufrago(Squadra *s) {
 
-    // TODO
+    /* TODO
+     * Definire cosa deve restituire scelta_naufrago(): il naufrago selezionato oppure un esito che segnali una scelta non valida.
+     * [ ] Usare lista_naufraghi_spedizione() per elencare i naufraghi idonei.
+     * [ ] Gestire lista vuota, input non valido e liberazione della lista temporanea.
+     * [ ] Aggiornare le dichiarazioni in giornata.h se serve passare alla funzione la partita o restituire il naufrago scelto.
+    */
+
     return true;
 }
 
 bool gestisci_spedizione(Squadra *s) {
     if (s == NULL) return NULL;
 
-
     /* TODO:
-     * [] chiede al giocatore quale scegliere;
-     * [] restituisce il naufrago selezionato, oppure indica che non è stato possibile scegliere (per esempio, nessuno è idoneo o l’input non è valido).
+     * Completare gestisci_spedizione() e darle accesso a Partita.
+     * [ ] Chiedere al giocatore quale naufrago mandare.
+     * [ ] Collegare le possibili destinazioni e i relativi esiti previsti dal regolamento.
+     * [ ] Per la destinazione faro, chiamare prima verifica_requisiti_faro().
+     * [ ] Se i requisiti mancano, comunicarlo e lasciare proseguire la spedizione secondo le regole.
+     * [ ] Definire chiaramente cosa indica il valore restituito da gestisci_spedizione().
     */
-
-
 }

@@ -3,8 +3,8 @@
 
 #include "tipi.h"
 
-bool missione_faro(Partita *p);
 void segreto_faro();
 bool verifica_requisiti_faro(Partita *p);
+bool missione_faro(Partita *p);
 
 #endif //NAUFRAGHI_C_FARO_H
