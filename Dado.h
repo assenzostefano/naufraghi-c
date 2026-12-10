@@ -25,11 +25,11 @@ void stampaDado(int n);
 /**
  * @brief Simula il lancio di un dado generando un valore casuale.
  *
- * Estrae un intero pseudocasuale nell'intervallo `[0, max - 1]`,
+ * Estrae un intero pseudocasuale nell'intervallo `[0, max]`,
  * ne stampa la rappresentazione tramite ::stampaDado e restituisce il valore.
  *
- * @param max Limite superiore escluso dell'estrazione (deve essere > 0).
- * @return int Il valore casuale estratto compreso tra `0` e `max - 1`.
+ * @param max Limite superiore incluso dell'estrazione (deve essere > 0).
+ * @return int Il valore casuale estratto compreso tra `1` e `max`.
  */
 int tiraDado(int max);
 

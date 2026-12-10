@@ -12,15 +12,14 @@ void inizializzaDado(void) {
     srand((unsigned int)time(NULL));
 }
 
-void stampaDado(int n) {
-    for (int i = 0; i < n; i++) {
+void stampaDado(int n) {//stampa 2 = **, 3 = *** ,..
+    for (int i = 0; i <= n; i++) {
         printf("%c", '*');
     }
     printf("\n");
 }
 
-int tiraDado(int max) {
+int tiraDado(int max) { // da zero a max
     int res = rand() % max;
-    stampaDado(res);
-    return res;
+    return res + 1;
 }

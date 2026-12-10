@@ -11,6 +11,8 @@
  * @brief Funzione di avvio dell'evento foresta
  * La funzione all'inizio tira il dado, a seconda del risultato usciranno questi possibili 6 eventi:
  * 
+ * 1-
+ * 
  */
 void attivaEventoForesta();
 

@@ -6,3 +6,11 @@ Nicola Pellizzari:
 - Funzione di combattimento generica (Colpo Fatale, danno, ritiro del dado), da riusare per cinghiale, serpente e giaguaro
 - Trappole e effetti di Palude, Sorgente
 - Relitto, Tana del Giaguaro,Grotta di Corallo con Tribonacci ricorsivo (parametro profondita_abisso)
+
+note combattimento:
+nel combattimento si hanno 3 possibilità, combattimento con serpente,cinghiale e giaguaro.
+il metodo del naufrago combatti esegue un solo attacco:
+viene tirato il dado, se maggiore del cf allora vince e quindi restituira danni  = 0 e il main gestirà le ricompense in base a quale animale ha attaccato, se esce un numero > 0 allora il metodo del combattimento nel main rimuoverà vita dal naufrago 
+
+Main 
+-combattimento()
