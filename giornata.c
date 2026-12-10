@@ -47,7 +47,7 @@ bool fase_sera(Partita *p) {
 bool scelta_naufrago(Squadra *s) {
 
     /* TODO
-     * Definire cosa deve restituire scelta_naufrago(): il naufrago selezionato oppure un esito che segnali una scelta non valida.
+     * [ ] Definire cosa deve restituire scelta_naufrago(): il naufrago selezionato oppure un esito che segnali una scelta non valida.
      * [ ] Usare lista_naufraghi_spedizione() per elencare i naufraghi idonei.
      * [ ] Gestire lista vuota, input non valido e liberazione della lista temporanea.
      * [ ] Aggiornare le dichiarazioni in giornata.h se serve passare alla funzione la partita o restituire il naufrago scelto.
@@ -60,7 +60,7 @@ bool gestisci_spedizione(Squadra *s) {
     if (s == NULL) return NULL;
 
     /* TODO:
-     * Completare gestisci_spedizione() e darle accesso a Partita.
+     * [ ] Completare gestisci_spedizione() e darle accesso a Partita.
      * [ ] Chiedere al giocatore quale naufrago mandare.
      * [ ] Collegare le possibili destinazioni e i relativi esiti previsti dal regolamento.
      * [ ] Per la destinazione faro, chiamare prima verifica_requisiti_faro().

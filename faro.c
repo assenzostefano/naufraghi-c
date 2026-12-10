@@ -1,5 +1,3 @@
-#include "faro.h"
-
 #include <stddef.h>
 #include <stdlib.h>
 #include <time.h>
@@ -7,15 +5,7 @@
 
 #include "magazzino.h"
 #include "tipi.h"
-
-/* TODO:
- * [X] verificare che il naufrago possieda Olio, Lente e Chiave e che il magazzino abbia almeno 10 Legna;
- * [X] se manca un requisito, segnalare che la missione non può iniziare e lasciare proseguire la spedizione;
- * [X] generare la combinazione di quattro cifre da 1 a 9 solo al primo tentativo;
- * [] gestire fino a otto tentativi e, per ciascuno, contare le cifre giuste al posto giusto e quelle giuste al posto sbagliato, tenendo conto delle cifre ripetute;
- * [] se i tentativi finiscono, consumare 10 Legna e conservare la combinazione per un tentativo futuro;
- * [] se la combinazione viene indovinata, impostare la partita come vinta e mostrare giorno e naufraghi sopravvissuti.
-*/
+#include "faro.h"
 
 static bool genera_combinazione_faro(Partita *p) {
     if (p == NULL) return false;
