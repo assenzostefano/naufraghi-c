@@ -70,6 +70,18 @@ bool rimuovi_naufrago(Squadra *s, int identificativo) {
     return true;
 }
 
+Naufrago *trova_naufrago(Squadra *s, int identificativo) {
+    if (s == NULL) return NULL;
+
+    for (Naufrago *corrente = s->testa;
+         corrente != NULL;
+         corrente = corrente->next) {
+        if (corrente->identificativo == identificativo) return corrente;
+    }
+
+    return NULL;
+}
+
 static bool consuma_risorse_naufrago(Magazzino *p, Naufrago *n) { // PRIVATE
     bool cibo = consuma_cibo(p, 1);
 

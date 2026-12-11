@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "giornata.h"
+#include "input.h"
 #include "naufraghi.h"
 #include "partita.h"
 #include "risorse.h"
@@ -14,26 +15,6 @@ typedef enum Scelta_Menu {
     LABORATORIO,
     USCITA
 } Scelta_Menu;
-
-// TODO: Forse si potrebbe creare una sorta di libreria per cose di sistema per gestire meglio gli errori da parte nostra o utente, già li uso su FARO
-static int input_utente(void) {
-    int input;
-    int risultato = scanf("%d", &input);
-
-    if (risultato == 1) {
-        return input;
-    }
-
-    if (risultato == EOF) {
-        return -1;
-    }
-
-    int carattere;
-    while ((carattere = getchar()) != '\n' && carattere != EOF) {
-    }
-
-    return 0;
-}
 
 static Scelta_Menu menu_accampamento(const Partita *p) {
     /*
@@ -65,7 +46,7 @@ static Scelta_Menu menu_accampamento(const Partita *p) {
 
     printf("Seleziona un'opzione [1-6]: ");
 
-    int input = input_utente();
+    int input = leggi_intero();
 
     if (input == -1) {
         return USCITA;
@@ -109,7 +90,7 @@ int main(void) {
                 break;
 
             case LABORATORIO:
-                // TODO: ANCORA DA FARE MEA CULPA
+                gestisci_laboratorio(&p);
                 break;
 
             case USCITA:

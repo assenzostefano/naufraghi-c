@@ -1,4 +1,5 @@
 #include "giornata.h"
+#include "input.h"
 #include "naufraghi.h"
 #include "risorse.h"
 
@@ -17,6 +18,100 @@
 static int tiraDado(int max) { // da zero a max
     int res = rand() % max;
     return res + 1;
+}
+
+bool gestisci_laboratorio(Partita *p) {
+    if (p == NULL) return false;
+
+    printf("=== LABORATORIO ===\n");
+    printf("1. Costruisci corda (2 legna)\n");
+    printf("2. Prepara infuso di erbe (2 cibo)\n");
+    printf("3. Costruisci rete per pesci (2 legna, 2 corda)\n");
+    printf("4. Costruisci cisterna (4 legna, 1 corda)\n");
+    printf("5. Usa un infuso di erbe\n");
+    printf("6. Torna all'accampamento\n");
+    printf("Scegli: ");
+
+    int scelta = leggi_intero();
+    if (scelta == -1 || scelta == 0) {
+        printf("Scelta non valida.\n");
+        return false;
+    }
+
+    switch (scelta) {
+        case 1:
+            if (!costruisci_corda(&p->magazzino)) {
+                printf("Servono 2 legna per costruire una corda.\n");
+                return false;
+            }
+            printf("Hai costruito 1 corda.\n");
+            return true;
+
+        case 2:
+            if (p->magazzino.cibo < 2) {
+                printf("Servono 2 cibo per preparare un infuso.\n");
+                return false;
+            }
+            if (!prepara_infuso(&p->magazzino)) return false;
+            printf("Infuso preparato. In magazzino: %d.\n", p->magazzino.infusi_erbe);
+            return true;
+
+        case 3:
+            if (p->attrezzi.rete_pesci) {
+                printf("La rete per pesci è già stata costruita.\n");
+                return false;
+            }
+            if (!costruisci_rete_pesci(&p->magazzino, &p->attrezzi)) {
+                printf("Servono 2 legna e 2 corde per costruire la rete.\n");
+                return false;
+            }
+            printf("Hai costruito la rete per pesci. Da sera produrrà 1 cibo.\n");
+            return true;
+
+        case 4:
+            if (p->attrezzi.cisterna) {
+                printf("La cisterna è già stata costruita.\n");
+                return false;
+            }
+            if (!costruisci_cisterna(&p->magazzino, &p->attrezzi)) {
+                printf("Servono 4 legna e 1 corda per costruire la cisterna.\n");
+                return false;
+            }
+            printf("Hai costruito la cisterna. Da sera produrrà 1 acqua.\n");
+            return true;
+
+        case 5: {
+            if (p->magazzino.infusi_erbe < 1) {
+                printf("Non hai infusi di erbe.\n");
+                return false;
+            }
+            if (p->squadra.testa == NULL) {
+                printf("Non ci sono naufraghi da curare.\n");
+                return false;
+            }
+            for (Naufrago *n = p->squadra.testa; n != NULL; n = n->next)
+                printf("ID %d (salute %d/10)\n", n->identificativo, n->salute);
+            printf("ID da curare: ");
+            int id = leggi_intero();
+            Naufrago *bersaglio = trova_naufrago(&p->squadra, id);
+            if (id <= 0 || bersaglio == NULL) {
+                printf("ID non valido.\n");
+                return false;
+            }
+            if (!consuma_infuso_erbe(&p->magazzino, 1)) return false;
+            int cura = tiraDado(6), prima = bersaglio->salute;
+            bersaglio->salute += cura;
+            if (bersaglio->salute > 10) bersaglio->salute = 10;
+            printf("Cura %d: salute %d -> %d/10.\n", cura, prima, bersaglio->salute);
+            return true;
+        }
+        case 6:
+            return true;
+
+        default:
+            printf("Scelta non valida.\n");
+            return false;
+    }
 }
 
 bool gestisci_raccolta(Partita *p) {

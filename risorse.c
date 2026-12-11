@@ -5,8 +5,8 @@
 
 /* GESTIONE MAGAZZINO
  * Inizializzazione magazzino (da chiamare a inizio partita)
- * Aggiunta cibo, acqua, legna, corda
- * Consumo cibo, acqua, legna, corda
+ * Aggiunta cibo, acqua, legna, corda, infuso erbe
+ * Consumo cibo, acqua, legna, corda, infuso erbe
  * Visualizzazione magazzino, sia per dev sia per utente
 */
 
@@ -17,6 +17,7 @@ bool inizializza_magazzino(Magazzino *p) {
     p->acqua = 0;
     p->legna = 0;
     p->corda = 0;
+    p->infusi_erbe = 0;
 
     return true;
 }
@@ -55,6 +56,28 @@ bool aggiungi_corda(Magazzino *p, const int quantita) {
     }
 
     return false;
+}
+
+bool costruisci_corda(Magazzino *m) {
+    if (m == NULL || m->legna < 2) return false;
+    return consuma_legna(m, 2) && aggiungi_corda(m, 1);
+}
+
+bool prepara_infuso(Magazzino *m) {
+    if (m == NULL || m->cibo < 2) return false;
+    return consuma_cibo(m, 2) && aggiungi_infuso_erbe(m, 1);
+}
+
+bool aggiungi_infuso_erbe(Magazzino *p, int quantita) {
+    if (p == NULL || quantita <= 0) return false;
+    p->infusi_erbe += quantita;
+    return true;
+}
+
+bool consuma_infuso_erbe(Magazzino *p, int quantita) {
+    if (p == NULL || quantita <= 0 || p->infusi_erbe < quantita) return false;
+    p->infusi_erbe -= quantita;
+    return true;
 }
 
 bool consuma_cibo(Magazzino *p, const int quantita) {
@@ -109,6 +132,7 @@ bool mostraMagazzino(const Magazzino *p) { // thanks Nicola
     printf("Acqua: %d\n", p->acqua);
     printf("Legna: %d\n", p->legna);
     printf("Corda: %d\n", p->corda);
+    printf("Infusi di erbe: %d\n", p->infusi_erbe);
     printf("===========================\n");
 
     return true;
@@ -116,25 +140,15 @@ bool mostraMagazzino(const Magazzino *p) { // thanks Nicola
 
 /* GESTIONE ATTREZZI
  * Inizializzazione magazzino (da chiamare a inizio partita)
- * Aggiunta infuso_erbe, rete pesci, cisterna
- * Consumo infuso_erbe
+ * Aggiunta rete pesci, cisterna
  * Visualizzazione attrezzi, sia per dev sia per utente
 */
 
 bool inizializza_attrezzi(Attrezzi *a) {
     if (a == NULL) return false;
 
-    a->infuso_erbe = 0;
     a->rete_pesci = false;
     a->cisterna = false;
-
-    return true;
-}
-
-bool aggiungi_infuso_erbe(Attrezzi *a) {
-    if (a == NULL) return false;
-
-    a->infuso_erbe++;
 
     return true;
 }
@@ -169,12 +183,25 @@ bool mostraAttrezzi_user(const Attrezzi *a) { // thanks Nicola
     if (a == NULL) return false;
 
     printf("=== CONTENUTO ATTREZZI ===\n");
-    printf("Infuso erbe:  %d\n", a->infuso_erbe);
     printf("Rete pesci: %s\n", (a->rete_pesci == true) ? "SI" : "NO");
     printf("Cisterna: %s\n", (a->cisterna == true) ? "SI" : "NO");
     printf("===========================\n");
 
     return true;
+}
+
+bool costruisci_rete_pesci(Magazzino *m, Attrezzi *a) {
+    if (m == NULL || a == NULL || a->rete_pesci || m->legna < 2 || m->corda < 2) return false;
+
+    if (!consuma_legna(m, 2) || !consuma_corda(m, 2)) return false;
+    return aggiungi_rete_pesci(a);
+}
+
+bool costruisci_cisterna(Magazzino *m, Attrezzi *a) {
+    if (m == NULL || a == NULL || a->cisterna || m->legna < 4 || m->corda < 1) return false;
+
+    if (!consuma_legna(m, 4) || !consuma_corda(m, 1)) return false;
+    return aggiungi_cisterna(a);
 }
 
 /* GESTIONE OGGETTI FARO

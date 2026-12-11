@@ -27,10 +27,10 @@ typedef struct Magazzino {
     int acqua;
     int legna;
     int corda;
+    int infusi_erbe;
 } Magazzino;
 
 typedef struct Attrezzi {
-    int infuso_erbe;
     bool rete_pesci;
     bool cisterna;
 } Attrezzi;
