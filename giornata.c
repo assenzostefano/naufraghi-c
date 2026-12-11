@@ -12,6 +12,11 @@
  * [ ] Collegare entrambe le azioni alla fase di Sera quando richiesto dalle regole.
 */
 
+bool riposo() {
+    // TODO
+    return true;
+}
+
 bool fase_sera(Partita *p) {
     if (p == NULL) return false;
     if (p->stato_partita != PARTITA_IN_CORSO) return false;

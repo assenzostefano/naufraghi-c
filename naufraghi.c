@@ -1,7 +1,8 @@
 #include "naufraghi.h"
-#include "magazzino.h"
+#include "risorse.h"
 
 #include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 void inizializza_squadra(Squadra *p) {
@@ -152,4 +153,25 @@ Candidato * lista_naufraghi_spedizione(Squadra *s) {
     }
 
     return testa;
+}
+
+bool mostraNaufraghi_user(const Squadra *s) { // thanks Nicola
+    if (s == NULL) return false;
+
+    printf("=== SQUADRA ===\n");
+
+    if (s->testa == NULL) {
+        printf("Nessun naufrago nella squadra.\n");
+    } else {
+        for (const Naufrago *corrente = s->testa;
+             corrente != NULL;
+             corrente = corrente->next) {
+            printf("Naufrago %d | Salute: %d/10\n",
+                corrente->identificativo,
+                corrente->salute);
+        }
+    }
+
+    printf("==============\n");
+    return true;
 }

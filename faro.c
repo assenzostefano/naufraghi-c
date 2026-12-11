@@ -3,7 +3,7 @@
 #include <time.h>
 #include <stdio.h>
 
-#include "magazzino.h"
+#include "risorse.h"
 #include "tipi.h"
 #include "faro.h"
 
