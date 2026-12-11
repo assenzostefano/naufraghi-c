@@ -12,6 +12,7 @@ void inizializza_squadra(Squadra *p);
 bool aggiungi_naufrago(Squadra *s, int salute);
 bool rimuovi_naufrago(Squadra *s, int identificativo);
 bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a);
+bool gestisci_riposo_squadra(Squadra *s);
 Candidato * lista_naufraghi_spedizione(Squadra *s);
 bool mostraNaufraghi_user(const Squadra *s);
 

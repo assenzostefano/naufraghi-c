@@ -107,7 +107,7 @@ int main(void) {
                 break;
 
             case RIPOSO:
-                // TODO: ANCORA DA FARE MEA CULPA
+                spedizione_completata = riposo(&p);
                 break;
 
             case MAGAZZINO:

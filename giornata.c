@@ -12,9 +12,10 @@
  * [ ] Collegare entrambe le azioni alla fase di Sera quando richiesto dalle regole.
 */
 
-bool riposo() {
-    // TODO
-    return true;
+bool riposo(Partita *p) {
+    if (p == NULL) return false;
+
+    return gestisci_riposo_squadra(&p->squadra);
 }
 
 bool fase_sera(Partita *p) {

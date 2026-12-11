@@ -1,5 +1,88 @@
-[X] Lista dinamica dei naufraghi (aggiunta, rimozione, nomi univoci con contatore mai riusato)
-[X] Magazzino e fase di Sera (consumo in ordine di arrivo, perdita salute, morte, effetti degli attrezzi)
-[] Ciclo dei giorni, GAME OVER, vittoria
-[] Menu dell'Accampamento e collegamento dei moduli (main)
-[] Raccolta risorse (Tabella 1) e Riposa
+# TODO — naufraghi-c
+# [x] = implementato nel codice attuale; [ ] = mancante o da correggere/verificare
+
+## Partita e avvio — main.c, partita.c, partita.h
+- [x] Menu dell'accampamento con riepilogo di giorno, squadra, scorte e oggetti del faro.
+- [x] Ciclo principale finché la partita è in corso.
+- [x] Messaggio finale per vittoria e sconfitta.
+- [x] Inizializzazione di giorno, stato, tentativi, squadra, magazzino, attrezzi, oggetti e quattro naufraghi.
+- [ ] Collegare tutte le opzioni del menu alle azioni (raccolta e laboratorio sono ancora vuoti).
+- [ ] Inizializzare la combinazione del faro; non scrivere `p->numeri[4]` (è fuori dai limiti: gli indici validi sono 0–3).
+- [ ] Chiamare `srand()` una volta all'avvio, dopo aver deciso dove generare la combinazione.
+- [ ] Correggere `game_over()`: controllare `p == NULL` e basarsi sullo stato/condizioni reali; ora perde soltanto se giorno >= 30 E squadra vuota, e non è collegata al ciclo principale.
+- [ ] Gestire errore di inizializzazione senza perdere la memoria dei naufraghi già allocati.
+- [ ] Decidere e implementare l'azione del menu «Esci» in modo coerente; ora interrompe il ciclo senza impostare uno stato finale.
+
+## Risorse e inventario — risorse.c, risorse.h
+- [x] Inizializzazione di magazzino, attrezzi e oggetti del faro.
+- [x] Aggiunta e consumo di cibo, acqua, legna e corda con controllo quantità/scorte.
+- [x] Aggiunta di infuso, rete, cisterna e oggetti del faro.
+- [x] Visualizzazione magazzino, attrezzi e oggetti.
+- [ ] Verificare e proteggere le aggiunte da overflow degli interi.
+- [ ] Verificare l'uso del valore restituito dalle funzioni di aggiunta/consumo nelle chiamate degli altri moduli.
+
+## Squadra e naufraghi — naufraghi.c, naufraghi.h, tipi.h
+- [x] Lista dinamica con aggiunta e rimozione; gli identificativi aumentano e non vengono riutilizzati.
+- [x] Consumo serale in ordine di arrivo; la mancanza di cibo/acqua riduce la salute e i naufraghi a salute zero vengono rimossi.
+- [x] Elenco dei candidati alla spedizione con salute almeno 3.
+- [x] Riposo: recupera 3 salute fino al massimo di 10.
+- [x] Visualizzazione della squadra.
+- [ ] Correggere o documentare il caso di `lista_naufraghi_spedizione()`: restituisce `NULL` sia quando non ci sono candidati sia quando fallisce un'allocazione.
+- [ ] Aggiungere una funzione per liberare tutta la squadra alla fine/errore della partita.
+- [ ] Definire e implementare l'effetto dell'infuso d'erbe; al momento è memorizzabile ma non viene consumato/usato.
+- [ ] Verificare se rete e cisterna devono aggiungere una risorsa ogni sera anche quando la squadra muore o la partita termina durante il consumo.
+
+## Giornata, riposo e raccolta — giornata.c, giornata.h, main.c
+- [x] Funzione `riposo()` collegata al menu.
+- [x] Fase serale: consumo, sconfitta se non restano naufraghi, limite del giorno 30 e avanzamento giorno.
+- [ ] Implementare raccolta secondo Tabella 1 e collegarla all'opzione 2 del menu.
+- [ ] Verificare le regole del riposo: ora riposare recupera salute e attiva subito la fase serale, perché il suo esito viene trattato come spedizione completata.
+- [ ] Decidere se la fase serale debba scattare dopo ogni azione o solo dopo specifiche azioni; applicare la stessa regola a raccolta, laboratorio, riposo e spedizione.
+- [ ] Verificare il giorno 30: ora la sconfitta viene impostata dopo il consumo serale del giorno 30.
+- [ ] Segnalare all'utente input/menu non valido; la scelta fuori intervallo ora non produce feedback.
+- [ ] Aggiornare le dichiarazioni nell'header quando si aggiungono le funzioni di raccolta.
+
+## Spedizioni — giornata.c, giornata.h
+- [x] Scelta di un naufrago tra i candidati idonei.
+- [ ] Correggere il ciclo che libera `candidati`: salva il puntatore al nodo corrente, lo libera e lo riusa, causando accesso a memoria liberata/in loop. Salvare `candidati->next` prima di `free()`.
+- [ ] Correggere `if (p == NULL) return NULL;`: la funzione restituisce `bool`, quindi deve restituire `false`.
+- [ ] Gestire input non numerico, ID inesistente e fine input senza lasciare caratteri pendenti nel buffer.
+- [ ] Distinguere, se serve, lista candidati vuota da errore di allocazione.
+- [ ] Implementare movimento WASD e destinazioni.
+- [ ] Implementare gli incontri/risultati della spedizione, il ritorno e gli effetti su salute, squadra, risorse e oggetti del faro.
+- [ ] Definire quando una spedizione è completata e quando deve far partire la sera.
+
+## Faro e vittoria — faro.c, faro.h, main.c, partita.c
+- [x] Verifica dei requisiti (tre oggetti del faro e almeno 10 legna).
+- [x] Confronto della sequenza con gestione delle cifre duplicate e feedback sui numeri giusti.
+- [x] La sequenza corretta imposta `PARTITA_VINTA`.
+- [ ] Inizializzare correttamente tutti e quattro i numeri; la funzione attuale genera solo valori che trova a zero, ma `Partita` non è azzerata in modo sicuro.
+- [ ] Correggere la missione: controllare il risultato di ogni `output_numeri()` nel ciclo e non chiedere un tentativo aggiuntivo fuori ciclo.
+- [ ] Usare `tentativi` per il conteggio effettivo; chiarire se il limite è 8 e cosa accade quando viene raggiunto.
+- [ ] Verificare costo e momento di consumo della legna; ora viene consumata dopo gli otto tentativi falliti.
+- [ ] Verificare i requisiti dentro `missione_faro()` o garantire che tutti i chiamanti li controllino.
+- [ ] Collegare il laboratorio/missione al menu e alle spedizioni secondo il regolamento.
+
+## Menu e interfaccia — main.c
+- [x] Mostrare menu e stato sintetico della partita.
+- [x] Collegare spedizione, riposo e visualizzazione magazzino/squadra.
+- [ ] Collegare raccolta e laboratorio.
+- [ ] Mostrare anche attrezzi e inventario del faro usando le funzioni di visualizzazione già disponibili.
+- [ ] Evitare che la fase serale venga eseguita dopo un'azione non completata o annullata.
+- [ ] Uniformare la gestione dell'input tra menu, scelta naufrago, faro e conferma di uscita.
+- [ ] Verificare la sintassi C del `case USCITA`: la dichiarazione `char conferma;` subito dopo l'etichetta `case` va racchiusa in un blocco `{ ... }` oppure spostata prima dello `switch`.
+
+## Build, documentazione e verifica
+- [ ] Aggiornare README.md con compilazione, avvio e regole essenziali (ora contiene solo il titolo).
+- [ ] Rimuovere/aggiornare i TODO nei sorgenti quando risolti.
+- [ ] Compilare tutti i `.c` insieme con warning attivi e correggere errori e warning; nel controllo precedente `gcc` non era disponibile.
+- [ ] Provare: input non valido/EOF, risorse insufficienti, consumo che uccide uno o più naufraghi, lista squadra vuota, riposo, giorno 30, spedizione, missione faro vinta e tentativi esauriti.
+
+## Regole da recuperare dal regolamento
+- [ ] Quantità iniziali esatte di risorse, attrezzi e naufraghi.
+- [ ] Tabella 1: azioni di raccolta, quantità, limiti e rischi.
+- [ ] Effetti esatti di riposo e infuso d'erbe.
+- [ ] Effetti serali di rete e cisterna e relativo ordine rispetto al consumo.
+- [ ] Mappa, movimento, destinazioni e risultati delle spedizioni.
+- [ ] Requisiti, numero di tentativi e costo della missione del faro.
+- [ ] Condizione esatta di sconfitta al giorno 30 e condizioni di vittoria.

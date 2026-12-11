@@ -90,6 +90,17 @@ static bool consuma_risorse_naufrago(Magazzino *p, Naufrago *n) { // PRIVATE
     return true; // VIVO
 }
 
+static bool recupera_salute_naufrago(Naufrago *n) { // PRIVATE
+    if (n == NULL) return false;
+
+    n->salute += 3;
+    if (n->salute > 10) {
+        n->salute = 10;
+    }
+
+    return true;
+}
+
 bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
     if (p == NULL) return false;
     if (s == NULL) return false;
@@ -114,6 +125,20 @@ bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
 
     if (a->cisterna == 1) {
         aggiungi_acqua(p, 1);
+    }
+
+    return true;
+}
+
+bool gestisci_riposo_squadra(Squadra *s) {
+    if (s == NULL) return false;
+
+    for (Naufrago *corrente = s->testa;
+         corrente != NULL;
+         corrente = corrente->next) {
+        if (!recupera_salute_naufrago(corrente)) {
+            return false;
+        }
     }
 
     return true;
