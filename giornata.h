@@ -7,5 +7,6 @@ bool fase_sera(Partita *p);
 bool riposo(Partita *p);
 //Naufrago * scelta_naufrago(Squadra *s);
 bool gestisci_spedizione(Partita *p);
+bool gestisci_raccolta(Partita *p);
 
 #endif //NAUFRAGHI_C_GIORNATA_H

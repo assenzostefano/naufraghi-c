@@ -7,7 +7,7 @@
 - [x] Messaggio finale per vittoria e sconfitta.
 - [x] Inizializzazione di giorno, stato, tentativi, squadra, magazzino, attrezzi, oggetti e quattro naufraghi.
 - [ ] Collegare tutte le opzioni del menu alle azioni (raccolta e laboratorio sono ancora vuoti).
-- [ ] Inizializzare la combinazione del faro; non scrivere `p->numeri[4]` (è fuori dai limiti: gli indici validi sono 0–3).
+- [X] Inizializzare la combinazione del faro; non scrivere `p->numeri[4]` (è fuori dai limiti: gli indici validi sono 0–3).
 - [ ] Chiamare `srand()` una volta all'avvio, dopo aver deciso dove generare la combinazione.
 - [ ] Correggere `game_over()`: controllare `p == NULL` e basarsi sullo stato/condizioni reali; ora perde soltanto se giorno >= 30 E squadra vuota, e non è collegata al ciclo principale.
 - [ ] Gestire errore di inizializzazione senza perdere la memoria dei naufraghi già allocati.

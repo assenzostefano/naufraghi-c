@@ -45,6 +45,7 @@ typedef struct Partita {
     int giorno;
     int tentativi;
     int numeri[4];
+    bool sorgente_scoperta;
     Stato_Partita stato_partita;
     Squadra squadra;
     Magazzino magazzino;

@@ -9,7 +9,7 @@
 
 static bool genera_combinazione_faro(Partita *p) {
     if (p == NULL) return false;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
         if (p->numeri[i] == 0) {
             p->numeri[i] = 1 + rand() % (9 - 1 + 1);
         }

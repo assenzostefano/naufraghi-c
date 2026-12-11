@@ -1,5 +1,6 @@
 #include "giornata.h"
 #include "naufraghi.h"
+#include "risorse.h"
 
 #include <stddef.h>
 #include <stdio.h>
@@ -11,6 +12,76 @@
  * [ ] Implementare Riposa e i suoi effetti.
  * [ ] Collegare entrambe le azioni alla fase di Sera quando richiesto dalle regole.
 */
+
+// TODO: Funzione di Nicola da spostare dopo
+static int tiraDado(int max) { // da zero a max
+    int res = rand() % max;
+    return res + 1;
+}
+
+bool gestisci_raccolta(Partita *p) {
+    /* TODO:
+     * [ ] Il naufrago deve avere almeno 3 di salute
+     * [ ] 1 - Il naufrago si ferisce: −2 salute
+     * [ ] 2 - +2 Legna (Magazzino)
+     * [ ] 3 - +2 Cibo
+     * [ ] 4 - +2 Acqua
+     * [ ] 5 - +1 Cibo, +1 Acqua
+     * [ ] 6 - +2 Cibo, +2 Acqua
+    */
+
+    if (p == NULL) return false;
+
+    for (Naufrago *corrente = p->squadra.testa;
+         corrente != NULL;
+         corrente = corrente->next) {
+        if (corrente->salute < 3) continue;
+
+        int risultato = tiraDado(6);
+        printf("Naufrago %d tira %d. ", corrente->identificativo, risultato);
+
+        switch (risultato) {
+            case 1:
+                corrente->salute -= 2;
+                printf("Si ferisce e perde 2 salute (ora %d).\n", corrente->salute);
+                break;
+
+            case 2:
+                if (!aggiungi_legna(&p->magazzino, 2)) return false;
+                printf("Raccoglie 2 legna.\n");
+                break;
+
+            case 3:
+                if (!aggiungi_cibo(&p->magazzino, 2)) return false;
+                printf("Raccoglie 2 cibo.\n");
+                break;
+
+            case 4:
+                if (!aggiungi_acqua(&p->magazzino, 2)) return false;
+                printf("Raccoglie 2 acqua.\n");
+                break;
+
+            case 5:
+                if (!aggiungi_cibo(&p->magazzino, 1)
+                    || !aggiungi_acqua(&p->magazzino, 1)) return false;
+                printf("Raccoglie 1 cibo e 1 acqua.\n");
+                break;
+
+            case 6:
+                if (!aggiungi_cibo(&p->magazzino, 2)
+                    || !aggiungi_acqua(&p->magazzino, 2)) return false;
+                printf("Raccoglie 2 cibo e 2 acqua.\n");
+                break;
+
+            default:
+                return false;
+        }
+    }
+
+    if (p->sorgente_scoperta && !aggiungi_acqua(&p->magazzino, 2)) return false;
+
+    return true;
+}
 
 bool riposo(Partita *p) {
     if (p == NULL) return false;
@@ -52,13 +123,6 @@ bool fase_sera(Partita *p) {
 }
 
 static Naufrago *scelta_naufrago(Squadra *s) {
-    /* TODO
-     * [X] Definire cosa deve restituire scelta_naufrago(): il naufrago selezionato oppure un esito che segnali una scelta non valida.
-     * [X] Usare lista_naufraghi_spedizione() per elencare i naufraghi idonei.
-     * [X] Gestire lista vuota, input non valido e liberazione della lista temporanea.
-     * [X] Aggiornare le dichiarazioni in giornata.h se serve passare alla funzione la partita o restituire il naufrago scelto.
-    */
-
     Candidato *candidati = lista_naufraghi_spedizione(s);
     if (candidati == NULL) {
         printf("Non ci sono naufraghi disponibili\n");

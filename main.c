@@ -80,13 +80,6 @@ static Scelta_Menu menu_accampamento(const Partita *p) {
 
 int main(void) {
     // TODO: In realtà dovrei prima mettere il menù di NICCOLO e poi far partire il menù accampamento
-    /* TODO:
-     * [X] Creare il menu dell’accampamento.
-     * [ ] Collegare le opzioni del menu alle funzioni implementate.
-     * [X] Ripetere il ciclo finché la partita resta in corso.
-     * [X] Terminare il gioco quando lo stato diventa vinto o perso.
-     * [ ] Mostrare un riepilogo finale coerente con l’esito.
-    */
     Partita p;
     if (!inizializza_partita(&p)) return 1;
 
@@ -103,7 +96,7 @@ int main(void) {
                 break;
 
             case RACCOLTA:
-                // TODO: ANCORA DA FARE MEA CULPA
+                spedizione_completata = gestisci_raccolta(&p);
                 break;
 
             case RIPOSO:
@@ -135,6 +128,8 @@ int main(void) {
 
                 break;
         }
+
+        if (uscita_richiesta) return 0;
 
         if (spedizione_completata && p.stato_partita == PARTITA_IN_CORSO) {
             fase_sera(&p);

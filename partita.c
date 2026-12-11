@@ -23,8 +23,11 @@ bool inizializza_partita(Partita *p) {
     inizializza_squadra(&p->squadra);
     p->giorno = 1;
     p->tentativi = 0;
-    p->numeri[4] = 0;
+    for (int i = 0; i < 4; i++) {
+        p->numeri[i] = 0;
+    }
     p->stato_partita = PARTITA_IN_CORSO;
+    p->sorgente_scoperta = false;
     // TODO: Inizializza segreto faro ma quello di NICOLA
 
     inizializza_magazzino(&p->magazzino);
