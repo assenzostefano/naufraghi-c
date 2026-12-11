@@ -1,0 +1,23 @@
+Sono state aggiunte le principali funzionalita relative agli eventi di gioco e ai combattimenti:
+
+EventiTerreni.c/.h
+questo file ora contiene eventi per foresta,spiaggia,palude e sorgente quando il naufrago li scopre e ci cammina sopra.
+- Implementati gli eventi casuali di foresta e spiaggia, con risultati determinati dal lancio del dado.COMPLETO
+- Aggiunti gli eventi di palude e sorgente.COMPLETO
+- Inseriti gli eventi speciali del relitto della nave e della grotta di corallo.
+- La grotta di fibonacci funziona con algoritmo ricorsivo, DA COMPLETARE
+- Gli eventi modificano la vita dei naufraghi e le risorse del magazzino.
+- Sono state definite le interfacce pubbliche degli eventi nel relativo header.MANCANO COMMENTI  DOXY
+
+Naufrago.c/.h   
+questo file contiene l'implementazione del singolo naufrago, con gestione della vita e del combattimento(utile solo a eventiTerreno)
+- Reso il combattimento più generico e riutilizzabile per diversi nemici.
+- Gestione dei danni, dei punti vita e del colpo fatale tramite il dado.
+- Alla vittoria viene aggiunto il cibo ottenuto dal nemico al magazzino.
+- Migliorati i messaggi mostrati durante combattimenti, danni e vittorie.
+Dado.c/
+
+Dado
+il file ha la funzione di inizializazzione(da chiamare una volta all'inizio)
+e ha una funzione tiradado(num) che genera numeri casuali da 1 a num, da riutilizzare
+per tutti casi in cui serve generare numeri random.

@@ -21,6 +21,8 @@ void aggiungiVita(Naufrago *n, int x){
     }
 }
 
+
+
 void togliVita(Naufrago *n, int x){
         //printf("togli vita x = %d",x ):
     if (x >= 0)
@@ -30,31 +32,42 @@ void togliVita(Naufrago *n, int x){
     if (n->vita <= 0)
     {
         n->vita = 0;
+        //rimuovi_naufrago(n);
     }
+    printf("vita del naufrago %d: %d vita\n",n->id,n->vita);
+
     
 } 
 
-void trappola(){
-    
-}
 
-bool combatti(Naufrago *n,Animale nemico){//la gestione delle risorse per l'accampamento andrà gestita sul main
+
+bool combatti(Naufrago *n,Magazzino *m,Animale nemico){
     bool finito = false;
     int dado;
+    printf("il combattimento contro %s è iniziato\n",nemico.nome);
     while (n->vita > 0 && !finito){
         dado=tiraDado(6);
         printf("il dado viene tirato... Ed esce %d\n",dado);
-        { if (dado > nemico.cf){ // VITTORIA
+         if (dado > nemico.cf){ // VITTORIA
+
             printf("il naufrago %d ha sconfitto %s,e l'accampamento guadagna +%d cibo \n",n->id,nemico.nome,nemico.cibo);
-            //aggiungere cibo all'accampamento,aggiungi_cibo(c[tipoanimale*3 +2])
             finito = true;
             }else{
                 togliVita(n,nemico.danno);
                 printf("Il giocatore ha fallito il colpo e preso %d danni dal %s\n",nemico.danno,nemico.nome);
                 printf("vita del naufrago %d: %d vita\n",n->id,n->vita);
             }
-        }
+        
         printf("\n");
     }
-    return finito;
+    if (finito)
+    {printf("il naufrago %d è rimasto con %d di vita\n",n->id,n->vita);
+        if (nemico.cibo >0)
+        { if(aggiungi_cibo(m,nemico.cibo)){printf("cibo aggiunto all'accampamento\n");}else{printf("errore durante l'aggiunta del cibo");}}
+        
+       
+    }
+   
+    printf("\n");
+
 }

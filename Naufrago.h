@@ -9,16 +9,15 @@
 #include  <stdbool.h>
 #include <stdlib.h>
 #include "dado.h"
-#include "Animali.h"
+
+#include "tipi.h"
+#include "magazzino.h"
+#include "naufraghi.h"
 /**
  * @struct Naufrago
  * @brief Rappresenta un singolo naufrago con identificativo e punti vita.
  */
-typedef struct Naufrago
-{
-    int id;   /**< Identificativo univoco del naufrago. */
-    int vita; /**< Punti vita attuali del naufrago (valore massimo: 10). */
-} Naufrago;
+
 
 /**
  * @brief Alloca e inizializza un nuovo naufrago nello heap.
@@ -50,7 +49,7 @@ void togliVita(Naufrago *n, int x);
  * @param[in,out] n Puntatore al naufrago coinvolto nel combattimento.
  * @param[in] colpoFatale Soglia del colpo fatale durante lo scontro, se il dado genera un numero > colpoFatale allora il nemico è battuto
  */
-bool combatti(Naufrago *n, Animale nemico);
+bool combatti(Naufrago *n,Magazzino *m ,Animale nemico);
 
 /**
  * @brief Libera la memoria allocata per il naufrago n.
