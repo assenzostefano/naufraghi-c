@@ -2,6 +2,7 @@
 #include "naufraghi.h"
 
 #include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 /* TODO:
@@ -44,27 +45,63 @@ bool fase_sera(Partita *p) {
     return true;
 }
 
-bool scelta_naufrago(Squadra *s) {
-
+static Naufrago *scelta_naufrago(Squadra *s) {
     /* TODO
-     * [ ] Definire cosa deve restituire scelta_naufrago(): il naufrago selezionato oppure un esito che segnali una scelta non valida.
-     * [ ] Usare lista_naufraghi_spedizione() per elencare i naufraghi idonei.
-     * [ ] Gestire lista vuota, input non valido e liberazione della lista temporanea.
-     * [ ] Aggiornare le dichiarazioni in giornata.h se serve passare alla funzione la partita o restituire il naufrago scelto.
+     * [X] Definire cosa deve restituire scelta_naufrago(): il naufrago selezionato oppure un esito che segnali una scelta non valida.
+     * [X] Usare lista_naufraghi_spedizione() per elencare i naufraghi idonei.
+     * [X] Gestire lista vuota, input non valido e liberazione della lista temporanea.
+     * [X] Aggiornare le dichiarazioni in giornata.h se serve passare alla funzione la partita o restituire il naufrago scelto.
     */
 
-    return true;
+    Candidato *candidati = lista_naufraghi_spedizione(s);
+    if (candidati == NULL) {
+        printf("Non ci sono naufraghi disponibili\n");
+        return NULL;
+    }
+
+    for (Candidato *c = candidati; c != NULL; c = c->next) {
+        printf("ID %d (salute %d)\n",
+            c->naufrago->identificativo,
+            c->naufrago->salute);
+    }
+
+    // Utente seleziona ID naufrago per spedizione
+    printf("Inserisci l'ID del naufrago");
+    int id;
+    Naufrago *scelto = NULL;
+
+    if (scanf("%d", &id) == 1) {
+        for (Candidato *c = candidati; c != NULL; c = c->next) {
+            if (c->naufrago->identificativo == id) {
+                scelto = c->naufrago;
+                break;
+            }
+        }
+    }
+
+    if (scelto == NULL) {
+        printf("Scelta non valida\n");
+    }
+
+    while (candidati != NULL) {
+        Candidato *prossimo = candidati;
+        free(candidati);
+        candidati = prossimo;
+    }
+
+    return scelto;
 }
 
-bool gestisci_spedizione(Squadra *s) {
-    if (s == NULL) return NULL;
+bool gestisci_spedizione(Partita *p) {
+    if (p == NULL) return NULL;
 
-    /* TODO:
-     * [ ] Completare gestisci_spedizione() e darle accesso a Partita.
-     * [ ] Chiedere al giocatore quale naufrago mandare.
-     * [ ] Collegare le possibili destinazioni e i relativi esiti previsti dal regolamento.
-     * [ ] Per la destinazione faro, chiamare prima verifica_requisiti_faro().
-     * [ ] Se i requisiti mancano, comunicarlo e lasciare proseguire la spedizione secondo le regole.
-     * [ ] Definire chiaramente cosa indica il valore restituito da gestisci_spedizione().
-    */
+    printf("Selezionare il naufrago da spedire\n");
+    Naufrago *scelto = scelta_naufrago(&p->squadra);
+    if (scelto == NULL) return false;
+    // TODO: Gestione movimento naufrago tramite wasd - LORENZO
+
+
+    // TODO: Mandare utente sul posto - NICOLA
+
+    return true;
 }

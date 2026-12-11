@@ -4,7 +4,7 @@
 #include "tipi.h"
 
 bool fase_sera(Partita *p);
-bool scelta_naufrago(Squadra *s);
-bool gestisci_spedizione(Squadra *s);
+//Naufrago * scelta_naufrago(Squadra *s);
+bool gestisci_spedizione(Partita *p);
 
 #endif //NAUFRAGHI_C_GIORNATA_H

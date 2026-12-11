@@ -17,6 +17,7 @@ static bool genera_combinazione_faro(Partita *p) {
     return true;
 }
 
+// USARE QUELLO DI NICOLA
 void segreto_faro() { // !!!! DA AVVIARE A INIZIO PARTITA, SOLO UNA VOLTA !!!!
     srand(time(NULL));
 }
