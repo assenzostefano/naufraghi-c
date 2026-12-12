@@ -32,8 +32,8 @@
 - [x] Collegare raccolta e riposo al ciclo serale tramite il valore di ritorno condiviso.
 - [ ] Verificare che i risultati della raccolta corrispondano alla Tabella 1 ufficiale; la tabella/regolamento non è presente nel repository.
 - [ ] Verificare il bonus della sorgente: stabilire quando si scopre e se i 2 acqua sono per azione, per squadra o per naufrago.
-- [x] Applicare una regola unica: raccolta, riposo e operazione riuscita nel laboratorio consumano il giorno; lo farà anche una spedizione completata. Consultazione inventario, ritorno dal laboratorio, azioni non riuscite e spedizione ancora incompleta non lo consumano.
-- [ ] Completare la spedizione: al momento permette di selezionare un naufrago, poi informa che la missione è ancora da implementare.
+- [x] Applicare una regola unica: raccolta, riposo, spedizione completata e operazione riuscita nel laboratorio consumano il giorno. Consultazione inventario, ritorno dal laboratorio, azioni non riuscite e spedizione annullata non lo consumano.
+- [ ] Integrare la selezione del naufrago con il modulo mappa e con le API definite dal responsabile della mappa.
 - [ ] Verificare il limite del giorno 30 e la condizione di sconfitta rispetto al regolamento.
 - [ ] Gestire raccolta con squadra vuota o senza naufraghi idonei con un messaggio esplicito.
 
@@ -51,11 +51,11 @@
 - [x] Elencare e selezionare un naufrago con salute almeno 3.
 - [x] Correggere la liberazione della lista `candidati`: salvare il nodo successivo prima di liberare quello corrente.
 - [x] Correggere il caso `p == NULL` in `gestisci_spedizione`: la funzione restituisce `false`.
-- [ ] Gestire input non valido, ID inesistente ed EOF nella selezione; usare `leggi_intero()` e stampare un esito chiaro.
+- [x] Gestire input non numerico, ID inesistente ed EOF nella selezione usando `leggi_intero()`.
 - [ ] Distinguere, se necessario, lista vuota da fallimento di allocazione in `lista_naufraghi_spedizione`.
-- [ ] Implementare movimento WASD e mappa/destinazioni.
-- [ ] Implementare l'azione alla destinazione, rischi, raccolta oggetti/risorse, salute e ritorno.
-- [ ] Far restituire successo solo quando la spedizione è realmente completata, così la fase serale non scatta per la funzione ancora vuota.
+- [ ] Collegare movimento e destinazioni alle funzioni del modulo mappa (la gestione della mappa è fuori da questo modulo).
+- [ ] Implementare gli esiti delle destinazioni secondo le regole ufficiali e far rientrare il naufrago al campo.
+- [ ] Far avanzare la giornata solo quando il modulo mappa conferma una spedizione completata.
 
 ## 6. Laboratorio e inventario — giornata.c, risorse.c, risorse.h
 - [x] Collegare il laboratorio al menu.
@@ -77,10 +77,11 @@
 - [x] Impostare `PARTITA_VINTA` se tutti e quattro i numeri sono corretti.
 - [x] Generare quattro cifre: `genera_combinazione_faro()` scorre tutti gli indici 0–3.
 - [x] Chiamare `srand()` una volta all'avvio prima di usare `rand()`.
-- [ ] Controllare il risultato di ogni lettura dentro il ciclo: ora viene richiesto un tentativo prima del ciclo e poi l'esito delle letture nel ciclo è ignorato.
-- [ ] Aggiornare `tentativi` per ogni tentativo e applicare davvero il limite previsto.
-- [ ] Controllare i requisiti all'ingresso di `missione_faro()` e definire il costo della missione in caso di vittoria, sconfitta e interruzione.
-- [ ] Collegare `missione_faro()` al flusso di gioco e mostrare correttamente l'esito.
+- [x] Controllare l'esito della lettura a ogni tentativo; una partita di input incompleta interrompe la missione.
+- [x] Aggiornare `tentativi` e limitare la missione a otto tentativi.
+- [x] Verificare i requisiti all'ingresso della missione.
+- [ ] Collegare la missione del faro all'esito della destinazione gestita dal modulo mappa.
+- [ ] Confermare dal regolamento quando consumare le 10 legna: il codice attuale le scala dopo otto tentativi falliti.
 
 ## 8. Squadra e memoria — naufraghi.c, naufraghi.h, tipi.h
 - [x] Lista dinamica con aggiunta/rimozione e identificativi mai riutilizzati.

@@ -1,4 +1,5 @@
 #include "giornata.h"
+#include "faro.h"
 #include "input.h"
 #include "naufraghi.h"
 #include "risorse.h"
@@ -221,17 +222,14 @@ static Naufrago *scelta_naufrago(Squadra *s) {
             c->naufrago->salute);
     }
 
-    // Utente seleziona ID naufrago per spedizione
-    printf("Inserisci l'ID del naufrago");
-    int id;
+    printf("Inserisci l'ID del naufrago: ");
+    int id = leggi_intero();
     Naufrago *scelto = NULL;
 
-    if (scanf("%d", &id) == 1) {
-        for (Candidato *c = candidati; c != NULL; c = c->next) {
-            if (c->naufrago->identificativo == id) {
-                scelto = c->naufrago;
-                break;
-            }
+    for (Candidato *c = candidati; c != NULL; c = c->next) {
+        if (c->naufrago->identificativo == id) {
+            scelto = c->naufrago;
+            break;
         }
     }
 
@@ -251,13 +249,11 @@ static Naufrago *scelta_naufrago(Squadra *s) {
 bool gestisci_spedizione(Partita *p) {
     if (p == NULL) return false;
 
-    printf("Selezionare il naufrago da spedire\n");
+    printf("Selezionare il naufrago da spedire:\n");
     Naufrago *scelto = scelta_naufrago(&p->squadra);
     if (scelto == NULL) return false;
-    // TODO: Gestione movimento naufrago tramite wasd - LORENZO
 
-
-    // TODO: Mandare utente sul posto - NICOLA
-    printf("La spedizione non è ancora implementata: il giorno non avanza.\n");
+    // TODO: Manca mappa Lorenzo e inserire le funzioni di Nicola per le spedizioni
+    
     return false;
 }

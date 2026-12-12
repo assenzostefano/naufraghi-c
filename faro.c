@@ -79,6 +79,7 @@ static bool input_utente(int *input) {
     while ((carattere = getchar()) != '\n' && carattere != EOF) {
     }
 
+    *input = 0;
     return true;
 }
 
@@ -127,20 +128,30 @@ static bool sequenza_indovinata(Partita *p, int numeri_utente[4]) {
 
 bool missione_faro(Partita *p) {
     if (p == NULL) return false;
+    if (!verifica_requisiti_faro(p)) {
+        printf("Per tentare la missione servono i tre oggetti del faro e almeno 10 legna.\n");
+        return false;
+    }
     if (genera_combinazione_faro(p) == false) return false;
 
     int numeri_utente[4];
-
-    if (!output_numeri(numeri_utente)) {
-        return false;
-    }
+    p->tentativi = 0;
     for (int i = 0; i < 8; i++) {
-        output_numeri(numeri_utente);
+        printf("Tentativo %d di 8.\n", i + 1);
+        if (!output_numeri(numeri_utente)) {
+            printf("Input terminato. Missione interrotta.\n");
+            return false;
+        }
+        p->tentativi++;
 
-        if (sequenza_indovinata(p, numeri_utente)) return true; // VINTO!
+        if (sequenza_indovinata(p, numeri_utente)) {
+            p->tentativi = 0;
+            return true;
+        }
     }
 
-    if (consuma_legna(&p->magazzino, 10) == false) return false;
+    if (!consuma_legna(&p->magazzino, 10)) return false;
+    printf("Tentativi esauriti: hai perso 10 legna.\n");
     p->tentativi = 0;
     return true;
 }
