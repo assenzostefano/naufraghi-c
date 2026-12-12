@@ -1,4 +1,4 @@
-#include "tipi.h"
+#include "../comune/tipi.h"
 
 #ifndef NAUFRAGHI_C_RISORSE_H
 #define NAUFRAGHI_C_RISORSE_H
@@ -26,7 +26,6 @@ bool inizializza_oggetti_faro(Oggetti_Faro *o);
 bool aggiungi_olio_lampada(Oggetti_Faro *o);
 bool aggiungi_lente_faro(Oggetti_Faro *o);
 bool aggiungi_chiave_faro(Oggetti_Faro *o);
-const Oggetti_Faro *mostraOggettiFaro_dev(const Oggetti_Faro *o);
 bool mostraOggettiFaro_user(const Oggetti_Faro *o);
 
 bool costruisci_corda(Magazzino *m);

@@ -1,6 +1,6 @@
 #ifndef NAUFRAGHI_C_PARTITA_H
 #define NAUFRAGHI_C_PARTITA_H
-#include "tipi.h"
+#include "../comune/tipi.h"
 
 bool inizializza_partita(Partita *p);
 bool game_over(Partita *p);

@@ -3,27 +3,32 @@
 #include <time.h>
 #include <stdio.h>
 
-#include "risorse.h"
-#include "tipi.h"
+#include "../comune/input.h"
+#include "../risorse/risorse.h"
 #include "faro.h"
 
 static bool genera_combinazione_faro(Partita *p) {
     if (p == NULL) return false;
     for (int i = 0; i < 4; i++) {
         if (p->numeri[i] == 0) {
-            p->numeri[i] = 1 + rand() % (9 - 1 + 1);
+            const unsigned int range = (unsigned int)RAND_MAX + 1U;
+            const unsigned int limite = range - range % 9U;
+            unsigned int valore;
+            do {
+                valore = (unsigned int)rand();
+            } while (valore >= limite);
+            p->numeri[i] = (int)(valore % 9U) + 1;
         }
     }
     return true;
 }
 
-// USARE QUELLO DI NICOLA
-void segreto_faro() { // !!!! DA AVVIARE A INIZIO PARTITA, SOLO UNA VOLTA !!!!
+void segreto_faro() { // Inizializza il generatore casuale una sola volta all'avvio.
     srand(time(NULL));
 }
 
-bool verifica_requisiti_faro(Partita *p) {
-    if (p == NULL) return false; // TODO: Scrivere così anche nel resto dei casi (forse)
+bool verifica_requisiti_faro(const Partita *p) {
+    if (p == NULL) return false;
     if (p->oggetti_faro.olio_lampada == true && p->oggetti_faro.lente_faro == true && p->oggetti_faro.chiave_faro == true) {
         if (p->magazzino.legna >= 10) {
             return true;
@@ -64,33 +69,15 @@ static void controlla_tentativo(const int segreto[], const int utente[], int *po
     }
 }
 
-static bool input_utente(int *input) {
-    int risultato = scanf("%d", input);
-
-    if (risultato == 1) {
-        return true;
-    }
-
-    if (risultato == EOF) {
-        return false;
-    }
-
-    int carattere;
-    while ((carattere = getchar()) != '\n' && carattere != EOF) {
-    }
-
-    *input = 0;
-    return true;
-}
-
 static bool output_numeri(int numeri_utente[4]) {
     for (int i = 0; i < 4; i++) {
         int input;
 
         while (true) {
-            printf("Inserire numero:\n");
+            printf("Inserisci la cifra %d di 4 (da 1 a 9): ", i + 1);
 
-            if (!input_utente(&input)) {
+            input = leggi_intero();
+            if (input == -1) {
                 printf("Input terminato. Missione interrotta.\n");
                 return false;
             }
@@ -137,7 +124,7 @@ bool missione_faro(Partita *p) {
     int numeri_utente[4];
     p->tentativi = 0;
     for (int i = 0; i < 8; i++) {
-        printf("Tentativo %d di 8.\n", i + 1);
+        printf("Tentativo %d di 8.\n", p->tentativi + 1);
         if (!output_numeri(numeri_utente)) {
             printf("Input terminato. Missione interrotta.\n");
             return false;

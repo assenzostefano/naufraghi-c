@@ -1,17 +1,23 @@
 #include "giornata.h"
-#include "faro.h"
-#include "input.h"
-#include "naufraghi.h"
-#include "risorse.h"
+#include "../eventi/faro.h"
+#include "../comune/input.h"
+#include "../naufraghi/naufraghi.h"
+#include "../risorse/risorse.h"
 
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 
-// TODO: Funzione di Nicola da spostare dopo
 static int tiraDado(int max) { // da zero a max
-    int res = rand() % max;
-    return res + 1;
+    if (max <= 0) return 0;
+    const unsigned int range = (unsigned int)RAND_MAX + 1U;
+    const unsigned int limite = range - range % (unsigned int)max;
+    unsigned int valore;
+    do {
+        valore = (unsigned int)rand();
+    } while (valore >= limite);
+    return (int)(valore % (unsigned int)max) + 1;
 }
 
 bool gestisci_laboratorio(Partita *p) {
@@ -110,23 +116,35 @@ bool gestisci_laboratorio(Partita *p) {
 }
 
 bool gestisci_raccolta(Partita *p) {
-    /* TODO:
-     * [ ] Il naufrago deve avere almeno 3 di salute
-     * [ ] 1 - Il naufrago si ferisce: −2 salute
-     * [ ] 2 - +2 Legna (Magazzino)
-     * [ ] 3 - +2 Cibo
-     * [ ] 4 - +2 Acqua
-     * [ ] 5 - +1 Cibo, +1 Acqua
-     * [ ] 6 - +2 Cibo, +2 Acqua
-    */
-
     if (p == NULL) return false;
+    if (p->squadra.testa == NULL) {
+        printf("La squadra è vuota: non ci sono naufraghi che possano raccogliere.\n");
+        return false;
+    }
+
+    int idonei = 0;
+    for (Naufrago *n = p->squadra.testa; n != NULL; n = n->next)
+        if (n->salute >= 3) idonei++;
+    if (idonei == 0) {
+        printf("Nessun naufrago ha almeno 3 punti salute: oggi non è possibile raccogliere.\n");
+        return false;
+    }
+    /* Preflight del massimo possibile: gli esiti casuali non possono lasciare
+       la raccolta applicata solo in parte per esaurimento di un contatore. */
+    long long massimo = (long long)idonei * 2;
+    long long bonus_sorgente = p->sorgente_scoperta ? 2 : 0;
+    if (p->magazzino.legna < 0 || p->magazzino.cibo < 0 || p->magazzino.acqua < 0
+        || p->magazzino.legna > INT_MAX - massimo
+        || p->magazzino.cibo > INT_MAX - massimo
+        || p->magazzino.acqua > INT_MAX - massimo - bonus_sorgente) {
+        printf("Capacità delle risorse esaurita: raccolta annullata.\n");
+        return false;
+    }
 
     for (Naufrago *corrente = p->squadra.testa;
          corrente != NULL;
          corrente = corrente->next) {
         if (corrente->salute < 3) continue;
-
         int risultato = tiraDado(6);
         printf("Naufrago %d tira %d. ", corrente->identificativo, risultato);
 
@@ -173,6 +191,14 @@ bool gestisci_raccolta(Partita *p) {
     return true;
 }
 
+bool scopri_sorgente(Partita *p) {
+    if (p == NULL) return false;
+    if (p->sorgente_scoperta) return true;
+    if (!aggiungi_acqua(&p->magazzino, 4)) return false;
+    p->sorgente_scoperta = true;
+    return true;
+}
+
 bool riposo(Partita *p) {
     if (p == NULL) return false;
 
@@ -183,12 +209,12 @@ bool fase_sera(Partita *p) {
     if (p == NULL) return false;
     if (p->stato_partita != PARTITA_IN_CORSO) return false;
 
-    if (p->squadra.numero_naufraghi == 0) { // verificare se la squadra è vuota
+    if (p->squadra.numero_naufraghi == 0) {
         p->stato_partita = PARTITA_PERSA;
         return true;
     }
 
-    /* Consumo e produzione degli attrezzi avvengono una volta a fine giornata. */
+    /* Il regolamento applica produzione degli attrezzi dopo i consumi individuali. */
     bool consumo_squadra = gestisci_consumo_squadra(&p->magazzino, &p->squadra, &p->attrezzi);
 
     if (consumo_squadra == false) return false;
@@ -199,7 +225,7 @@ bool fase_sera(Partita *p) {
         return true;
     }
 
-    if (p->giorno == 30) { // verificare se è terminato il giorno 30
+    if (p->giorno >= 30) { // La sconfitta scatta dopo aver giocato la giornata 30.
         p->stato_partita = PARTITA_PERSA;
         return true;
     }
@@ -210,9 +236,13 @@ bool fase_sera(Partita *p) {
 }
 
 static Naufrago *scelta_naufrago(Squadra *s) {
-    Candidato *candidati = lista_naufraghi_spedizione(s);
+    Candidato *candidati = NULL;
+    if (!lista_naufraghi_spedizione_esito(s, &candidati)) {
+        printf("Memoria insufficiente per preparare la spedizione.\n");
+        return NULL;
+    }
     if (candidati == NULL) {
-        printf("Non ci sono naufraghi disponibili\n");
+        printf("Non ci sono naufraghi idonei alla spedizione.\n");
         return NULL;
     }
 
@@ -253,7 +283,7 @@ bool gestisci_spedizione(Partita *p) {
     Naufrago *scelto = scelta_naufrago(&p->squadra);
     if (scelto == NULL) return false;
 
-    // TODO: Manca mappa Lorenzo e inserire le funzioni di Nicola per le spedizioni
-    
+    /* La logica della mappa e delle destinazioni non è ancora implementata. */
+
     return false;
 }

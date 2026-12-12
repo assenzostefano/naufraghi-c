@@ -1,6 +1,7 @@
 #include "naufraghi.h"
-#include "risorse.h"
+#include "../risorse/risorse.h"
 
+#include <limits.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,10 +15,29 @@ void inizializza_squadra(Squadra *p) {
     }
 }
 
+void libera_squadra(Squadra *s) {
+    if (s == NULL) return;
+
+    Naufrago *corrente = s->testa;
+    while (corrente != NULL) {
+        Naufrago *successivo = corrente->next;
+        free(corrente);
+        corrente = successivo;
+    }
+
+    s->testa = NULL;
+    s->coda = NULL;
+    s->numero_naufraghi = 0;
+}
+
 bool aggiungi_naufrago(Squadra *s, int salute) {
     if (s == NULL) return false;
 
     if (salute > 10 || salute < 0) return false;
+    /* INT_MAX è riservato come valore di esaurimento per evitare overflow
+     * quando si aggiorna il prossimo identificativo. */
+    if (s->prossimo_naufrago <= 0 || s->prossimo_naufrago == INT_MAX
+        || s->numero_naufraghi < 0 || s->numero_naufraghi == INT_MAX) return false;
 
     Naufrago *n = malloc(sizeof(Naufrago));
     if (n == NULL) return false;
@@ -118,6 +138,11 @@ bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
     if (s == NULL) return false;
     if (a == NULL) return false;
 
+    /* Evita di consumare risorse e salute se la produzione serale non può
+       essere registrata nei contatori. */
+    if ((a->rete_pesci && (p->cibo < 0 || p->cibo == INT_MAX))
+        || (a->cisterna && (p->acqua < 0 || p->acqua == INT_MAX))) return false;
+
     Naufrago *corrente = s->testa;
 
     while (corrente != NULL) {
@@ -132,11 +157,11 @@ bool gestisci_consumo_squadra(Magazzino *p, Squadra *s, Attrezzi *a) {
     }
 
     if (a->rete_pesci == 1) {
-        aggiungi_cibo(p, 1);
+        if (!aggiungi_cibo(p, 1)) return false;
     }
 
     if (a->cisterna == 1) {
-        aggiungi_acqua(p, 1);
+        if (!aggiungi_acqua(p, 1)) return false;
     }
 
     return true;
@@ -156,8 +181,9 @@ bool gestisci_riposo_squadra(Squadra *s) {
     return true;
 }
 
-Candidato * lista_naufraghi_spedizione(Squadra *s) {
-    if (s == NULL) return NULL;
+bool lista_naufraghi_spedizione_esito(Squadra *s, Candidato **lista) {
+    if (s == NULL || lista == NULL) return false;
+    *lista = NULL;
 
     Candidato *testa = NULL;
     Candidato *coda = NULL;
@@ -173,7 +199,7 @@ Candidato * lista_naufraghi_spedizione(Squadra *s) {
                     free(testa);
                     testa = ca_successivo;
                 }
-                return NULL;
+                return false;
             }
             nuovo->next = NULL;
             nuovo->naufrago = corrente;
@@ -189,7 +215,14 @@ Candidato * lista_naufraghi_spedizione(Squadra *s) {
         corrente = successivo;
     }
 
-    return testa;
+    *lista = testa;
+    return true;
+}
+
+Candidato * lista_naufraghi_spedizione(Squadra *s) {
+    Candidato *lista = NULL;
+    if (!lista_naufraghi_spedizione_esito(s, &lista)) return NULL;
+    return lista;
 }
 
 bool mostraNaufraghi_user(const Squadra *s) { // thanks Nicola

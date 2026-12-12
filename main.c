@@ -1,12 +1,12 @@
 #include <stdio.h>
 
-#include "giornata.h"
-#include "faro.h"
-#include "input.h"
-#include "naufraghi.h"
-#include "partita.h"
-#include "risorse.h"
-#include "tipi.h"
+#include "src/partita/giornata.h"
+#include "src/eventi/faro.h"
+#include "src/comune/input.h"
+#include "src/naufraghi/naufraghi.h"
+#include "src/partita/partita.h"
+#include "src/risorse/risorse.h"
+#include "src/comune/tipi.h"
 
 typedef enum Scelta_Menu {
     SPEDIZIONE = 1,
@@ -18,25 +18,12 @@ typedef enum Scelta_Menu {
 } Scelta_Menu;
 
 static Scelta_Menu menu_accampamento(const Partita *p) {
-    /*
-     * ESEMPIO del Menu dell’Accampamento (PDF)
-     * Giorno 7 su 30 | Naufraghi vivi : 4 | Cibo 6 | Acqua 3 | Legna 5 | Corda 1
-     * Oggetti chiave trovati: Lente del faro, Chiave del faro
-     * Menu dell’Accampamento:
-     *      1. Intraprendi una spedizione
-     *      2. Raccogli risorse nelle vicinanze
-     *      3. Riposa
-     *      4. Magazzino e Squadra
-     *      5. Laboratorio
-     *      6. Esci
-     *      Seleziona una delle opzioni del menu [1 -6]:
-    */
     if (p == NULL) return false;
 
     printf("Giorno %d su %d | Naufraghi vivi: %d | Cibo %d | Acqua %d | Legna %d | Corda %d\n",
         p->giorno, 30, p->squadra.numero_naufraghi, p->magazzino.cibo, p->magazzino.acqua, p->magazzino.legna, p->magazzino.corda);
-    printf("Oggetti chiave trovati: %s %s %s\n",
-        ((p->oggetti_faro.olio_lampada == true) ? "SI" : "NO"), ((p->oggetti_faro.lente_faro == true) ? "SI" : "NO"), ((p->oggetti_faro.chiave_faro == true) ? "SI" : "NO"));
+    mostraAttrezzi_user(&p->attrezzi);
+    mostraOggettiFaro_user(&p->oggetti_faro);
     printf("Menu dell'Accampamento: \n");
     printf("1. Intraprendi una spedizione\n");
     printf("2. Raccogli risorse nelle vicinanze\n");
@@ -61,14 +48,18 @@ static Scelta_Menu menu_accampamento(const Partita *p) {
 }
 
 int main(void) {
-    // TODO: In realtà dovrei prima mettere il menù di NICCOLO e poi far partire il menù accampamento
     segreto_faro();
     Partita p;
-    if (!inizializza_partita(&p)) return 1;
+    if (!inizializza_partita(&p)) {
+        libera_squadra(&p.squadra);
+        return 1;
+    }
 
-    bool uscita_richiesta = false;
-
-    while (p.stato_partita == PARTITA_IN_CORSO && !uscita_richiesta) {
+    while (p.stato_partita == PARTITA_IN_CORSO) {
+        if (game_over(&p)) {
+            printf("GAME OVER!\n");
+            break;
+        }
         Scelta_Menu menu = menu_accampamento(&p);
         bool azione_completata = false;
 
@@ -91,43 +82,45 @@ int main(void) {
                 break;
 
             case LABORATORIO:
-                azione_completata = gestisci_laboratorio(&p);
+                gestisci_laboratorio(&p);
                 break;
 
-            case USCITA:
-                char conferma;
-                printf("Stai lasciando l’isola: perderai i tuoi progressi. Sei sicuro di voler procedere? [Si/No]\n");
-                // TODO: Da rivedere
-                if (scanf(" %c", &conferma) != 1) {
-                    uscita_richiesta = true;
-                } else if (conferma == 'S' || conferma == 's') {
-                    uscita_richiesta = true;
-                } else if (conferma == 'N' || conferma == 'n') {
-                    uscita_richiesta = false;
+            case USCITA: {
+                printf("Stai lasciando l’isola: perderai i tuoi progressi. Sei sicuro di voler procedere? [1 = Si, 2 = No]: ");
+                int conferma = leggi_intero();
+                if (conferma == -1 || conferma == 1) {
+                    p.stato_partita = PARTITA_ABBANDONATA;
+                } else if (conferma == 2) {
+                    /* Resta nella partita e torna al menu. */
                 } else {
                     printf("Risposta non valida! Riprovare\n");
                 }
 
                 break;
+            }
 
             default:
                 printf("Opzione non valida. Scegli un numero da 1 a 6.\n");
                 break;
         }
 
-        if (uscita_richiesta) return 0;
-
         if (azione_completata && p.stato_partita == PARTITA_IN_CORSO) {
             fase_sera(&p);
         }
+
+        /* Controlla la sconfitta dopo le azioni e gli eventuali effetti serali. */
+        game_over(&p);
 
         if (p.stato_partita == PARTITA_VINTA) {
             printf("Siete stati salvati! Congratulazioni, hai vinto!\n");
             printf("Giorno %d | Naufraghi sopravvissuti %d\n", p.giorno, p.squadra.numero_naufraghi);
         } else if (p.stato_partita == PARTITA_PERSA) {
-            printf("GAME OVER!\n"); // TODO: Da rivedere a causa game_over su partita.c
+            printf("GAME OVER!\n");
+        } else if (p.stato_partita == PARTITA_ABBANDONATA) {
+            printf("Partita abbandonata. I progressi non sono stati salvati.\n");
         }
     }
 
+    libera_squadra(&p.squadra);
     return 0;
 }

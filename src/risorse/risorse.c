@@ -1,7 +1,28 @@
 #include "risorse.h"
 
+#include <limits.h>
 #include <stddef.h>
 #include <stdio.h>
+
+static bool modifica_quantita(int *totale, int quantita, bool aggiunta) {
+    if (totale == NULL || quantita <= 0 || *totale < 0) return false;
+
+    if (aggiunta) {
+        if (*totale > INT_MAX - quantita) return false;
+        *totale += quantita;
+    } else {
+        if (*totale < quantita) return false;
+        *totale -= quantita;
+    }
+
+    return true;
+}
+
+static bool imposta_flag(bool *flag, bool valore) {
+    if (flag == NULL) return false;
+    *flag = valore;
+    return true;
+}
 
 /* GESTIONE MAGAZZINO
  * Inizializzazione magazzino (da chiamare a inizio partita)
@@ -13,8 +34,8 @@
 bool inizializza_magazzino(Magazzino *p) {
     if (p == NULL) return false;
 
-    p->cibo = 0;
-    p->acqua = 0;
+    p->cibo = 8;
+    p->acqua = 8;
     p->legna = 0;
     p->corda = 0;
     p->infusi_erbe = 0;
@@ -23,105 +44,65 @@ bool inizializza_magazzino(Magazzino *p) {
 }
 
 bool aggiungi_cibo(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        p->cibo += quantita;
-        return true;
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->cibo, quantita, true);
 }
 
 bool aggiungi_acqua(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        p->acqua += quantita;
-        return true;
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->acqua, quantita, true);
 }
 
 bool aggiungi_legna(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        p->legna += quantita;
-        return true;
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->legna, quantita, true);
 }
 
 bool aggiungi_corda(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        p->corda += quantita;
-        return true;
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->corda, quantita, true);
 }
 
 bool costruisci_corda(Magazzino *m) {
-    if (m == NULL || m->legna < 2) return false;
-    return consuma_legna(m, 2) && aggiungi_corda(m, 1);
+    if (m == NULL) return false;
+    int legna_iniziale = m->legna;
+    if (!modifica_quantita(&m->legna, 2, false)) return false;
+    if (!modifica_quantita(&m->corda, 1, true)) {
+        m->legna = legna_iniziale;
+        return false;
+    }
+    return true;
 }
 
 bool prepara_infuso(Magazzino *m) {
-    if (m == NULL || m->cibo < 2) return false;
-    return consuma_cibo(m, 2) && aggiungi_infuso_erbe(m, 1);
+    if (m == NULL) return false;
+    int cibo_iniziale = m->cibo;
+    if (!modifica_quantita(&m->cibo, 2, false)) return false;
+    if (!modifica_quantita(&m->infusi_erbe, 1, true)) {
+        m->cibo = cibo_iniziale;
+        return false;
+    }
+    return true;
 }
 
 bool aggiungi_infuso_erbe(Magazzino *p, int quantita) {
-    if (p == NULL || quantita <= 0) return false;
-    p->infusi_erbe += quantita;
-    return true;
+    return p != NULL && modifica_quantita(&p->infusi_erbe, quantita, true);
 }
 
 bool consuma_infuso_erbe(Magazzino *p, int quantita) {
-    if (p == NULL || quantita <= 0 || p->infusi_erbe < quantita) return false;
-    p->infusi_erbe -= quantita;
-    return true;
+    return p != NULL && modifica_quantita(&p->infusi_erbe, quantita, false);
 }
 
 bool consuma_cibo(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        if (p->cibo >= quantita) {
-            p->cibo -= quantita;
-            return true;
-        }
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->cibo, quantita, false);
 }
 
 bool consuma_acqua(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        if (p->acqua >= quantita) {
-            p->acqua -= quantita;
-            return true;
-        }
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->acqua, quantita, false);
 }
 
 bool consuma_legna(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        if (p->legna >= quantita) {
-            p->legna -= quantita;
-            return true;
-        }
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->legna, quantita, false);
 }
 
 bool consuma_corda(Magazzino *p, const int quantita) {
-    if (quantita > 0 && p != NULL) {
-        if (p->corda >= quantita) {
-            p->corda -= quantita;
-            return true;
-        }
-    }
-
-    return false;
+    return p != NULL && modifica_quantita(&p->corda, quantita, false);
 }
 
 bool mostraMagazzino(const Magazzino *p) { // thanks Nicola
@@ -154,28 +135,14 @@ bool inizializza_attrezzi(Attrezzi *a) {
 }
 
 bool aggiungi_rete_pesci(Attrezzi *a) {
-    if (a == NULL) return false;
-
-    if (a->rete_pesci != true) {
-        a->rete_pesci = true;
-    }
-
-    return true;
+    return a != NULL && imposta_flag(&a->rete_pesci, true);
 }
 
 bool aggiungi_cisterna(Attrezzi *a) {
-    if (a == NULL) return false;
-
-    if (a->cisterna != true) {
-        a->cisterna = true;
-    }
-
-    return true;
+    return a != NULL && imposta_flag(&a->cisterna, true);
 }
 
 const Attrezzi *mostraAttrezzi_dev(const Attrezzi *a) {
-    if (a == NULL) return &(Attrezzi){0};
-
     return a;
 }
 
@@ -191,17 +158,27 @@ bool mostraAttrezzi_user(const Attrezzi *a) { // thanks Nicola
 }
 
 bool costruisci_rete_pesci(Magazzino *m, Attrezzi *a) {
-    if (m == NULL || a == NULL || a->rete_pesci || m->legna < 2 || m->corda < 2) return false;
-
-    if (!consuma_legna(m, 2) || !consuma_corda(m, 2)) return false;
-    return aggiungi_rete_pesci(a);
+    if (m == NULL || a == NULL || a->rete_pesci) return false;
+    int legna_iniziale = m->legna;
+    if (!modifica_quantita(&m->legna, 2, false)) return false;
+    if (!modifica_quantita(&m->corda, 2, false)) {
+        m->legna = legna_iniziale;
+        return false;
+    }
+    a->rete_pesci = true;
+    return true;
 }
 
 bool costruisci_cisterna(Magazzino *m, Attrezzi *a) {
-    if (m == NULL || a == NULL || a->cisterna || m->legna < 4 || m->corda < 1) return false;
-
-    if (!consuma_legna(m, 4) || !consuma_corda(m, 1)) return false;
-    return aggiungi_cisterna(a);
+    if (m == NULL || a == NULL || a->cisterna) return false;
+    int legna_iniziale = m->legna;
+    if (!modifica_quantita(&m->legna, 4, false)) return false;
+    if (!modifica_quantita(&m->corda, 1, false)) {
+        m->legna = legna_iniziale;
+        return false;
+    }
+    a->cisterna = true;
+    return true;
 }
 
 /* GESTIONE OGGETTI FARO
@@ -221,39 +198,15 @@ bool inizializza_oggetti_faro(Oggetti_Faro *o) {
 }
 
 bool aggiungi_olio_lampada(Oggetti_Faro *o) {
-    if (o == NULL) return false;
-
-    if (o->olio_lampada != true) {
-        o->olio_lampada = true;
-    }
-
-    return true;
+    return o != NULL && imposta_flag(&o->olio_lampada, true);
 }
 
 bool aggiungi_lente_faro(Oggetti_Faro *o) {
-    if (o == NULL) return false;
-
-    if (o->lente_faro != true) {
-        o->lente_faro = true;
-    }
-
-    return true;
+    return o != NULL && imposta_flag(&o->lente_faro, true);
 }
 
 bool aggiungi_chiave_faro(Oggetti_Faro *o) {
-    if (o == NULL) return false;
-
-    if (o->chiave_faro != true) {
-        o->chiave_faro = true;
-    }
-
-    return true;
-}
-
-const Oggetti_Faro *mostraOggettiFaro_dev(const Oggetti_Faro *o) {
-    if (o == NULL) return &(Oggetti_Faro){0};
-
-    return o;
+    return o != NULL && imposta_flag(&o->chiave_faro, true);
 }
 
 bool mostraOggettiFaro_user(const Oggetti_Faro *o) { // thanks Nicola

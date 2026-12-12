@@ -7,6 +7,7 @@ typedef enum Stato_Partita {
     PARTITA_IN_CORSO,
     PARTITA_VINTA,
     PARTITA_PERSA,
+    PARTITA_ABBANDONATA,
 } Stato_Partita;
 
 typedef struct Naufrago {

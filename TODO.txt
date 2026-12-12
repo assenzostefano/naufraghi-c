@@ -6,36 +6,37 @@
 - [x] Inizializzare tutti e quattro gli slot di `numeri` a zero (corretto il precedente accesso fuori array).
 - [x] Mostrare menu dell'accampamento e riepilogo di giorno, naufraghi, risorse e oggetti del faro.
 - [x] Ripetere il ciclo mentre la partita è in corso e mostrare un messaggio quando lo stato diventa vinto o perso.
-- [ ] Collegare le azioni mancanti e fare in modo che lo stato possa davvero diventare vinto tramite il menu.
+- [ ] Collegare le azioni mancanti e invocare la missione finale quando il gestore della mappa raggiunge la casella Faro.
 - [x] Inizializzare il generatore casuale una volta all'avvio tramite `segreto_faro()`.
 - [x] Correggere la generazione della combinazione: vengono inizializzate tutte e quattro le cifre quando si avvia la missione.
-- [x] Correggere `game_over`: controlla `p == NULL` e imposta la sconfitta se la squadra è vuota oppure è terminato il giorno 30.
-- [ ] Usare `game_over` o una logica equivalente nel ciclo principale; al momento la funzione non è chiamata.
-- [ ] Controllare i valori di ritorno delle funzioni di inizializzazione e liberare gli eventuali naufraghi già allocati se l'inizializzazione si interrompe.
-- [ ] Gestire esplicitamente la scelta `0`/menu non valido e mostrare un messaggio.
-- [ ] Decidere se uscire dal menu debba abbandonare la partita o impostare uno stato finale; ora `main` termina direttamente.
-- [ ] Rilasciare la memoria della squadra quando la partita termina.
+- [x] Correggere `game_over`: controlla `p == NULL` e la squadra vuota; il giorno 30 resta giocabile e la fase serale di quel giorno determina la sconfitta.
+- [x] Controllare `game_over()` prima delle azioni e dopo azione/fase serale; la squadra assente causa sconfitta.
+- [x] Controllare i valori di ritorno delle funzioni di inizializzazione di magazzino, attrezzi e oggetti: la partita fallisce se una qualsiasi inizializzazione non riesce.
+- [x] Liberare i naufraghi già allocati se l'aggiunta iniziale si interrompe per errore.
+- [x] Gestire esplicitamente la scelta `0`/menu non valido e mostrare un messaggio.
+- [x] Trattare l'uscita confermata come `PARTITA_ABBANDONATA`, distinta dalla sconfitta, e mostrare un messaggio finale.
+- [x] Rilasciare tutta la lista della squadra alla fine della partita, all'uscita confermata e se l'inizializzazione fallisce.
 
 ## 2. Menu e input — main.c, input.c, input.h
 - [x] Collegare al menu spedizione, raccolta, riposo, magazzino/squadra e laboratorio.
 - [x] Aggiungere `leggi_intero()` per distinguere numero, input non numerico e fine input.
-- [ ] Usare la funzione comune di input anche per ID del naufrago e conferma di uscita; alcuni punti usano ancora `scanf` direttamente.
-- [ ] Racchiudere il corpo di `case USCITA` in `{ ... }` per la compatibilità con C11, dato che dichiara `char conferma` subito dopo l'etichetta.
-- [ ] Mostrare nel menu anche gli attrezzi e il contenuto dettagliato degli oggetti del faro, se richiesto dall'interfaccia.
+- [x] Usare `leggi_intero()` per la conferma di uscita e per le cifre della missione del faro; la conferma accetta 1 = sì e 2 = no.
+- [x] Racchiudere il corpo di `case USCITA` in `{ ... }` per la compatibilità con C11.
+- [x] Mostrare nel menu gli attrezzi e il contenuto dettagliato degli oggetti del faro tramite le funzioni di visualizzazione utente.
 - [x] Il comando «torna all'accampamento» del laboratorio non consuma una giornata.
 
 ## 3. Raccolta, riposo e avanzamento del giorno — giornata.c, giornata.h
 - [x] Implementare la raccolta con dado a sei facce: ferita, legna, cibo e acqua secondo i sei risultati annotati nel codice.
 - [x] Limitare la raccolta ai naufraghi con salute almeno 3.
-- [x] Aggiungere il bonus di 2 acqua quando `sorgente_scoperta` è vero.
+- [x] Aggiungere +2 acqua complessive per azione di raccolta quando `sorgente_scoperta` è vero.
 - [x] Implementare il riposo: recupero di 3 salute per naufrago fino a 10.
 - [x] Collegare raccolta e riposo al ciclo serale tramite il valore di ritorno condiviso.
-- [ ] Verificare che i risultati della raccolta corrispondano alla Tabella 1 ufficiale; la tabella/regolamento non è presente nel repository.
-- [ ] Verificare il bonus della sorgente: stabilire quando si scopre e se i 2 acqua sono per azione, per squadra o per naufrago.
-- [x] Applicare una regola unica: raccolta, riposo, spedizione completata e operazione riuscita nel laboratorio consumano il giorno. Consultazione inventario, ritorno dal laboratorio, azioni non riuscite e spedizione annullata non lo consumano.
+- [x] Verificare che i risultati della raccolta corrispondano alla Tabella 1: 1 ferita −2 salute; 2 +2 legna; 3 +2 cibo; 4 +2 acqua; 5 +1 cibo e acqua; 6 +2 cibo e acqua.
+- [x] Verificare il bonus della sorgente: +4 acqua alla prima scoperta e +2 acqua complessive per ogni successiva azione di raccolta; aggiunta `scopri_sorgente()` per l'integrazione con la mappa.
+- [x] Applicare il regolamento: spedizione, raccolta e riposo consumano il giorno; magazzino, laboratorio ed uscita non lo consumano.
 - [ ] Integrare la selezione del naufrago con il modulo mappa e con le API definite dal responsabile della mappa.
-- [ ] Verificare il limite del giorno 30 e la condizione di sconfitta rispetto al regolamento.
-- [ ] Gestire raccolta con squadra vuota o senza naufraghi idonei con un messaggio esplicito.
+- [x] Verificare il limite del giorno 30: si può giocare il giorno 30; se il faro non è acceso, si perde al termine della sua fase serale.
+- [x] Gestire raccolta con squadra vuota o senza naufraghi idonei con messaggi espliciti; in entrambi i casi l'azione non consuma il giorno.
 
 ## 4. Fase serale e sopravvivenza — giornata.c, naufraghi.c
 - [x] Consumare una unità di cibo e acqua per naufrago in ordine di arrivo.
@@ -43,16 +44,16 @@
 - [x] Aggiungere 1 cibo per la rete e 1 acqua per la cisterna.
 - [x] Impostare lo stato perso se la squadra è vuota prima o dopo il consumo.
 - [x] Avanzare il giorno se la partita continua.
-- [ ] Verificare l'ordine degli effetti di rete/cisterna rispetto al consumo; ora la produzione avviene dopo il consumo di tutti i naufraghi.
-- [ ] Usare e controllare i valori restituiti da `aggiungi_cibo` e `aggiungi_acqua` nella fase serale.
-- [ ] Decidere se l'assenza di squadra debba impostare sconfitta prima di altre azioni e assicurare che tutte le vie del gioco lo verifichino.
+- [x] Verificare l'ordine degli effetti di rete/cisterna: la produzione avviene dopo il consumo di tutti i naufraghi.
+- [x] Usare e controllare i valori restituiti da `aggiungi_cibo` e `aggiungi_acqua` nella fase serale.
+- [x] Impostare sconfitta per squadra assente prima di altre azioni e dopo ciascuna azione.
 
 ## 5. Spedizioni — giornata.c, giornata.h, eventuali nuovi file
 - [x] Elencare e selezionare un naufrago con salute almeno 3.
 - [x] Correggere la liberazione della lista `candidati`: salvare il nodo successivo prima di liberare quello corrente.
 - [x] Correggere il caso `p == NULL` in `gestisci_spedizione`: la funzione restituisce `false`.
 - [x] Gestire input non numerico, ID inesistente ed EOF nella selezione usando `leggi_intero()`.
-- [ ] Distinguere, se necessario, lista vuota da fallimento di allocazione in `lista_naufraghi_spedizione`.
+- [x] Distinguere lista vuota da fallimento di allocazione con `lista_naufraghi_spedizione_esito`.
 - [ ] Collegare movimento e destinazioni alle funzioni del modulo mappa (la gestione della mappa è fuori da questo modulo).
 - [ ] Implementare gli esiti delle destinazioni secondo le regole ufficiali e far rientrare il naufrago al campo.
 - [ ] Far avanzare la giornata solo quando il modulo mappa conferma una spedizione completata.
@@ -64,12 +65,14 @@
 - [x] Costruire rete spendendo 2 legna e 2 corde; cisterna spendendo 4 legna e 1 corda.
 - [x] Usare un infuso per curare il naufrago selezionato di un tiro da 1 a 6, con salute massima 10.
 - [x] Aggiungere funzioni di inizializzazione, consumo, aggiunta e visualizzazione per risorse/attrezzi/oggetti.
-- [x] Le operazioni riuscite di costruzione e cura nel laboratorio consumano una giornata.
-- [ ] Controllare che costruzioni e cure seguano le regole ufficiali.
-- [ ] Gestire overflow nei contatori di risorse/infusi e nei contatori ID/giorno.
-- [ ] Rendere atomiche le operazioni composte di spesa/produzione, o assicurare che un errore non lasci risorse parzialmente consumate.
-- [ ] Gestire il tiro casuale in modo uniforme e inizializzare il generatore una volta all'avvio.
-- [ ] Collegare l'avvio della missione del faro al menu/alle destinazioni: nel codice attuale il laboratorio non la chiama.
+- [x] Le operazioni di costruzione e cura nel laboratorio non consumano una giornata, come da regolamento.
+- [x] Controllare le regole ufficiali del laboratorio: corda 2 legna, infuso 2 cibo, rete 2 legna+2 corde (unica), cisterna 4 legna+1 corda (unica); l'infuso cura un naufrago scelto di 1–6 punti fino a 10.
+- [x] Impedire overflow nelle aggiunte di risorse e infusi: se la somma supererebbe `INT_MAX`, l'aggiunta fallisce senza modificare la scorta.
+- [x] Proteggere contatore naufraghi e prossimo ID; rifiutare nuove aggiunte prima che l'incremento superi il limite intero.
+- [x] Impedire overflow del giorno: il giorno 30 è giocabile; la sua fase serale conclude la partita senza incrementare oltre il limite.
+- [x] Rendere atomiche le operazioni di costruzione/preparazione; verificare prima la capacità prima della raccolta e della produzione serale.
+- [x] Gestire il tiro casuale in modo uniforme e inizializzare il generatore una volta all'avvio.
+- [x] Rispettare la regola: il menu dell'accampamento non avvia direttamente il faro; la missione è esposta per l'arrivo alla casella Faro durante una spedizione.
 
 ## 7. Faro e vittoria — faro.c, faro.h
 - [x] Verificare requisiti: tre oggetti del faro e almeno 10 legna (funzione disponibile).
@@ -77,37 +80,39 @@
 - [x] Impostare `PARTITA_VINTA` se tutti e quattro i numeri sono corretti.
 - [x] Generare quattro cifre: `genera_combinazione_faro()` scorre tutti gli indici 0–3.
 - [x] Chiamare `srand()` una volta all'avvio prima di usare `rand()`.
-- [x] Controllare l'esito della lettura a ogni tentativo; una partita di input incompleta interrompe la missione.
+- [x] Usare `leggi_intero()` e controllare l'esito di ogni lettura; un input non numerico viene rifiutato e EOF interrompe la missione.
 - [x] Aggiornare `tentativi` e limitare la missione a otto tentativi.
 - [x] Verificare i requisiti all'ingresso della missione.
-- [ ] Collegare la missione del faro all'esito della destinazione gestita dal modulo mappa.
-- [ ] Confermare dal regolamento quando consumare le 10 legna: il codice attuale le scala dopo otto tentativi falliti.
+- [x] Esporre la missione tramite `missione_faro()` per essere chiamata quando la mappa segnala l'arrivo alla casella Faro.
+- [x] Portare la partita a `PARTITA_VINTA` quando la combinazione è corretta.
+- [x] Consumare 10 legna solo se vengono esauriti tutti gli otto tentativi, come da regolamento.
+- [ ] Collegare `missione_faro()` al gestore della casella Faro nel modulo mappa (il modulo non è presente in questo checkout).
 
 ## 8. Squadra e memoria — naufraghi.c, naufraghi.h, tipi.h
 - [x] Lista dinamica con aggiunta/rimozione e identificativi mai riutilizzati.
 - [x] Ricerca del naufrago per ID.
 - [x] Controlli base di puntatori e salute nell'aggiunta.
-- [ ] Aggiungere una funzione per liberare tutta la lista della squadra a fine partita o in caso di errore.
-- [ ] Gestire esaurimento allocazione iniziale senza perdita dei nodi già creati.
-- [ ] Evitare ID duplicati/overflow quando `prossimo_naufrago` supera il limite di `int`.
+- [x] Aggiungere `libera_squadra()` per liberare tutti i naufraghi e azzerare testa, coda e conteggio.
+- [x] Gestire esaurimento allocazione iniziale senza perdita dei nodi già creati.
+- [x] Fermare le aggiunte prima che `prossimo_naufrago` o `numero_naufraghi` possano andare in overflow; `INT_MAX` è riservato come limite degli ID.
 
 ## 9. Risorse e invarianti — risorse.c, risorse.h
 - [x] Controllare quantità positive e scorte sufficienti nelle normali funzioni di consumo.
-- [x] Inizializzare a zero le risorse e gli infusi e a falso gli attrezzi/oggetti.
-- [ ] Verificare i valori restituiti dalle funzioni di risorsa in tutti i chiamanti.
-- [ ] Proteggere le aggiunte da overflow degli interi.
-- [ ] Assicurare che le quantità non possano diventare negative o incoerenti se un'operazione composta fallisce a metà.
+- [x] Inizializzare il magazzino a 8 cibo, 8 acqua, 0 legna, 0 corda e 0 infusi; attrezzi e oggetti a falso.
+- [x] Verificare i valori restituiti dalle funzioni di risorsa in tutti i chiamanti.
+- [x] Proteggere le aggiunte di risorse e infusi da overflow degli interi.
+- [x] Assicurare che le quantità non possano diventare negative o incoerenti se un'operazione composta fallisce a metà.
 
 ## 10. Documentazione, compilazione e verifica
-- [ ] Aggiornare README.md: al momento contiene solo il titolo; aggiungere compilazione, avvio e regole essenziali.
-- [ ] Aggiornare o rimuovere i TODO/commenti obsoleti nei sorgenti (alcuni dicono ancora che raccolta/riposo/menu mancano).
+- [x] Aggiornare README.md con compilazione, avvio, regole implementate e limiti del checkout.
+- [x] Rimuovere i TODO/commenti obsoleti nei sorgenti che dichiaravano mancanti raccolta, riposo e menu.
 - [ ] Compilare tutti i sorgenti con standard C scelto e warning attivi; in questo controllo non è stato trovato un compilatore `gcc`, `clang` o `cl` disponibile.
 - [ ] Provare input non numerico/EOF, scelta menu fuori intervallo, risorse insufficienti, raccolta, laboratorio, riposo, morte, squadra vuota, giorno 30, spedizione e vittoria al faro.
 
-## Regole da confrontare con il regolamento
-- [ ] Quantità iniziali esatte di risorse e naufraghi.
-- [ ] Tabella 1 della raccolta e comportamento della sorgente.
-- [ ] Effetti esatti di riposo, infuso, rete e cisterna.
-- [ ] Regole di movimento, mappa, destinazioni e risultati delle spedizioni.
-- [ ] Requisiti, tentativi e costo della missione del faro.
-- [ ] Condizioni esatte di vittoria/sconfitta e azioni che fanno avanzare il giorno.
+## Regole confrontate con il regolamento
+- [x] Quantità iniziali: quattro naufraghi a salute 10; 8 cibo, 8 acqua, zero legna/corda/infusi e nessun oggetto.
+- [x] Tabella 1 della raccolta e comportamento della sorgente.
+- [x] Effetti di riposo, infuso, rete e cisterna.
+- [ ] Regole di movimento, mappa, destinazioni e risultati delle spedizioni: la specifica è stata letta, ma il modulo mappa non è in questo checkout.
+- [x] Requisiti, tentativi e costo della missione del faro.
+- [x] Condizioni di vittoria/sconfitta e azioni che fanno avanzare il giorno.
