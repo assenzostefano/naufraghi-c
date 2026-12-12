@@ -22,14 +22,11 @@
     <list default="true" id="00baf294-9d1c-4f6c-9738-8b600197a3a1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TODO.txt" beforeDir="false" afterPath="$PROJECT_DIR$/TODO.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/faro.c" beforeDir="false" afterPath="$PROJECT_DIR$/faro.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/giornata.c" beforeDir="false" afterPath="$PROJECT_DIR$/giornata.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/giornata.h" beforeDir="false" afterPath="$PROJECT_DIR$/giornata.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/main.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/naufraghi.c" beforeDir="false" afterPath="$PROJECT_DIR$/naufraghi.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/naufraghi.h" beforeDir="false" afterPath="$PROJECT_DIR$/naufraghi.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/risorse.c" beforeDir="false" afterPath="$PROJECT_DIR$/risorse.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/risorse.h" beforeDir="false" afterPath="$PROJECT_DIR$/risorse.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tipi.h" beforeDir="false" afterPath="$PROJECT_DIR$/tipi.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/partita.c" beforeDir="false" afterPath="$PROJECT_DIR$/partita.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

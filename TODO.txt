@@ -7,9 +7,9 @@
 - [x] Mostrare menu dell'accampamento e riepilogo di giorno, naufraghi, risorse e oggetti del faro.
 - [x] Ripetere il ciclo mentre la partita è in corso e mostrare un messaggio quando lo stato diventa vinto o perso.
 - [ ] Collegare le azioni mancanti e fare in modo che lo stato possa davvero diventare vinto tramite il menu.
-- [ ] Inizializzare il generatore casuale una sola volta all'avvio (`srand` non viene chiamato nel flusso attuale).
-- [ ] Generare la combinazione del faro all'inizio della partita o alla prima missione; ora l'inizializzazione lascia gli slot a zero.
-- [ ] Correggere `game_over`: controllare `p == NULL` e rilevare sconfitta se la squadra è vuota **oppure** è terminato il giorno 30. Ora dereferenzia senza controllo e usa una condizione congiunta.
+- [x] Inizializzare il generatore casuale una volta all'avvio tramite `segreto_faro()`.
+- [x] Correggere la generazione della combinazione: vengono inizializzate tutte e quattro le cifre quando si avvia la missione.
+- [x] Correggere `game_over`: controlla `p == NULL` e imposta la sconfitta se la squadra è vuota oppure è terminato il giorno 30.
 - [ ] Usare `game_over` o una logica equivalente nel ciclo principale; al momento la funzione non è chiamata.
 - [ ] Controllare i valori di ritorno delle funzioni di inizializzazione e liberare gli eventuali naufraghi già allocati se l'inizializzazione si interrompe.
 - [ ] Gestire esplicitamente la scelta `0`/menu non valido e mostrare un messaggio.
@@ -22,7 +22,7 @@
 - [ ] Usare la funzione comune di input anche per ID del naufrago e conferma di uscita; alcuni punti usano ancora `scanf` direttamente.
 - [ ] Racchiudere il corpo di `case USCITA` in `{ ... }` per la compatibilità con C11, dato che dichiara `char conferma` subito dopo l'etichetta.
 - [ ] Mostrare nel menu anche gli attrezzi e il contenuto dettagliato degli oggetti del faro, se richiesto dall'interfaccia.
-- [ ] Verificare che «torna all'accampamento» del laboratorio non consumi una giornata.
+- [x] Il comando «torna all'accampamento» del laboratorio non consuma una giornata.
 
 ## 3. Raccolta, riposo e avanzamento del giorno — giornata.c, giornata.h
 - [x] Implementare la raccolta con dado a sei facce: ferita, legna, cibo e acqua secondo i sei risultati annotati nel codice.
@@ -32,7 +32,8 @@
 - [x] Collegare raccolta e riposo al ciclo serale tramite il valore di ritorno condiviso.
 - [ ] Verificare che i risultati della raccolta corrispondano alla Tabella 1 ufficiale; la tabella/regolamento non è presente nel repository.
 - [ ] Verificare il bonus della sorgente: stabilire quando si scopre e se i 2 acqua sono per azione, per squadra o per naufrago.
-- [ ] Stabilire quali azioni fanno passare il tempo. Attualmente raccolta e riposo attivano la sera; spedizione restituisce completata anche se non svolge ancora la spedizione; il laboratorio non attiva la sera.
+- [x] Applicare una regola unica: raccolta, riposo e operazione riuscita nel laboratorio consumano il giorno; lo farà anche una spedizione completata. Consultazione inventario, ritorno dal laboratorio, azioni non riuscite e spedizione ancora incompleta non lo consumano.
+- [ ] Completare la spedizione: al momento permette di selezionare un naufrago, poi informa che la missione è ancora da implementare.
 - [ ] Verificare il limite del giorno 30 e la condizione di sconfitta rispetto al regolamento.
 - [ ] Gestire raccolta con squadra vuota o senza naufraghi idonei con un messaggio esplicito.
 
@@ -48,8 +49,8 @@
 
 ## 5. Spedizioni — giornata.c, giornata.h, eventuali nuovi file
 - [x] Elencare e selezionare un naufrago con salute almeno 3.
-- [ ] Correggere la liberazione della lista `candidati`: il ciclo attuale libera il nodo e riassegna il puntatore allo stesso nodo liberato, causando uso dopo free e probabile ciclo infinito.
-- [ ] Correggere `if (p == NULL) return NULL;` in `gestisci_spedizione`: la funzione restituisce `bool`, quindi usare `false`.
+- [x] Correggere la liberazione della lista `candidati`: salvare il nodo successivo prima di liberare quello corrente.
+- [x] Correggere il caso `p == NULL` in `gestisci_spedizione`: la funzione restituisce `false`.
 - [ ] Gestire input non valido, ID inesistente ed EOF nella selezione; usare `leggi_intero()` e stampare un esito chiaro.
 - [ ] Distinguere, se necessario, lista vuota da fallimento di allocazione in `lista_naufraghi_spedizione`.
 - [ ] Implementare movimento WASD e mappa/destinazioni.
@@ -63,7 +64,8 @@
 - [x] Costruire rete spendendo 2 legna e 2 corde; cisterna spendendo 4 legna e 1 corda.
 - [x] Usare un infuso per curare il naufrago selezionato di un tiro da 1 a 6, con salute massima 10.
 - [x] Aggiungere funzioni di inizializzazione, consumo, aggiunta e visualizzazione per risorse/attrezzi/oggetti.
-- [ ] Controllare che costruzioni e cure seguano le regole ufficiali e chiarire se ogni azione di laboratorio consuma una giornata.
+- [x] Le operazioni riuscite di costruzione e cura nel laboratorio consumano una giornata.
+- [ ] Controllare che costruzioni e cure seguano le regole ufficiali.
 - [ ] Gestire overflow nei contatori di risorse/infusi e nei contatori ID/giorno.
 - [ ] Rendere atomiche le operazioni composte di spesa/produzione, o assicurare che un errore non lasci risorse parzialmente consumate.
 - [ ] Gestire il tiro casuale in modo uniforme e inizializzare il generatore una volta all'avvio.
@@ -73,8 +75,8 @@
 - [x] Verificare requisiti: tre oggetti del faro e almeno 10 legna (funzione disponibile).
 - [x] Confrontare sequenza e tentativo, gestendo cifre duplicate e mostrando suggerimenti.
 - [x] Impostare `PARTITA_VINTA` se tutti e quattro i numeri sono corretti.
-- [ ] Generare quattro cifre: `genera_combinazione_faro()` scorre solo gli indici 0–2 e lascia il quarto a zero.
-- [ ] Chiamare `srand()` una volta prima di usare `rand()`.
+- [x] Generare quattro cifre: `genera_combinazione_faro()` scorre tutti gli indici 0–3.
+- [x] Chiamare `srand()` una volta all'avvio prima di usare `rand()`.
 - [ ] Controllare il risultato di ogni lettura dentro il ciclo: ora viene richiesto un tentativo prima del ciclo e poi l'esito delle letture nel ciclo è ignorato.
 - [ ] Aggiornare `tentativi` per ogni tentativo e applicare davvero il limite previsto.
 - [ ] Controllare i requisiti all'ingresso di `missione_faro()` e definire il costo della missione in caso di vittoria, sconfitta e interruzione.

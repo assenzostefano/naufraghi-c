@@ -46,9 +46,13 @@ bool game_over(Partita *p) {
      * [X] Mostrare il GAME OVER quando la partita viene persa, sia perché non è rimasto nessun naufrago sia perché è scaduto il limite dei giorni
     */
 
-    if (p->giorno < 30) return false;
-    if (p->squadra.numero_naufraghi > 0) return false;
+    if (p == NULL) return false;
+    if (p->stato_partita != PARTITA_IN_CORSO) {
+        return p->stato_partita == PARTITA_PERSA;
+    }
+    if (p->giorno < 30 && p->squadra.numero_naufraghi > 0) return false;
 
+    p->stato_partita = PARTITA_PERSA;
     printf("GAME OVER\n");
 
     return true;

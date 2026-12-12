@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "giornata.h"
+#include "faro.h"
 #include "input.h"
 #include "naufraghi.h"
 #include "partita.h"
@@ -61,27 +62,27 @@ static Scelta_Menu menu_accampamento(const Partita *p) {
 
 int main(void) {
     // TODO: In realtà dovrei prima mettere il menù di NICCOLO e poi far partire il menù accampamento
+    segreto_faro();
     Partita p;
     if (!inizializza_partita(&p)) return 1;
 
     bool uscita_richiesta = false;
 
     while (p.stato_partita == PARTITA_IN_CORSO && !uscita_richiesta) {
-        // TODO: Da finire
         Scelta_Menu menu = menu_accampamento(&p);
-        bool spedizione_completata = false;
+        bool azione_completata = false;
 
         switch (menu) {
             case SPEDIZIONE:
-                spedizione_completata = gestisci_spedizione(&p);
+                azione_completata = gestisci_spedizione(&p);
                 break;
 
             case RACCOLTA:
-                spedizione_completata = gestisci_raccolta(&p);
+                azione_completata = gestisci_raccolta(&p);
                 break;
 
             case RIPOSO:
-                spedizione_completata = riposo(&p);
+                azione_completata = riposo(&p);
                 break;
 
             case MAGAZZINO:
@@ -90,7 +91,7 @@ int main(void) {
                 break;
 
             case LABORATORIO:
-                gestisci_laboratorio(&p);
+                azione_completata = gestisci_laboratorio(&p);
                 break;
 
             case USCITA:
@@ -108,11 +109,15 @@ int main(void) {
                 }
 
                 break;
+
+            default:
+                printf("Opzione non valida. Scegli un numero da 1 a 6.\n");
+                break;
         }
 
         if (uscita_richiesta) return 0;
 
-        if (spedizione_completata && p.stato_partita == PARTITA_IN_CORSO) {
+        if (azione_completata && p.stato_partita == PARTITA_IN_CORSO) {
             fase_sera(&p);
         }
 

@@ -7,13 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* TODO:
- * [ ] Aggiungere le azioni al menu dell’accampamento.
- * [ ] Implementare la raccolta seguendo la Tabella 1 del regolamento.
- * [ ] Implementare Riposa e i suoi effetti.
- * [ ] Collegare entrambe le azioni alla fase di Sera quando richiesto dalle regole.
-*/
-
 // TODO: Funzione di Nicola da spostare dopo
 static int tiraDado(int max) { // da zero a max
     int res = rand() % max;
@@ -106,7 +99,8 @@ bool gestisci_laboratorio(Partita *p) {
             return true;
         }
         case 6:
-            return true;
+            // Tornare all'accampamento non completa un'azione e non consuma il giorno.
+            return false;
 
         default:
             printf("Scelta non valida.\n");
@@ -193,10 +187,7 @@ bool fase_sera(Partita *p) {
         return true;
     }
 
-    /*
-     * gestire il consumo della squadra, passando magazzino, squadra e attrezzi alla funzione che hai già fatto
-     * applicare gli effetti serali degli attrezzi
-    */
+    /* Consumo e produzione degli attrezzi avvengono una volta a fine giornata. */
     bool consumo_squadra = gestisci_consumo_squadra(&p->magazzino, &p->squadra, &p->attrezzi);
 
     if (consumo_squadra == false) return false;
@@ -249,7 +240,7 @@ static Naufrago *scelta_naufrago(Squadra *s) {
     }
 
     while (candidati != NULL) {
-        Candidato *prossimo = candidati;
+        Candidato *prossimo = candidati->next;
         free(candidati);
         candidati = prossimo;
     }
@@ -258,7 +249,7 @@ static Naufrago *scelta_naufrago(Squadra *s) {
 }
 
 bool gestisci_spedizione(Partita *p) {
-    if (p == NULL) return NULL;
+    if (p == NULL) return false;
 
     printf("Selezionare il naufrago da spedire\n");
     Naufrago *scelto = scelta_naufrago(&p->squadra);
@@ -267,6 +258,6 @@ bool gestisci_spedizione(Partita *p) {
 
 
     // TODO: Mandare utente sul posto - NICOLA
-
-    return true;
+    printf("La spedizione non è ancora implementata: il giorno non avanza.\n");
+    return false;
 }
