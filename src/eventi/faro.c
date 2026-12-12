@@ -1,8 +1,7 @@
 #include <stddef.h>
-#include <stdlib.h>
-#include <time.h>
 #include <stdio.h>
 
+#include "../comune/dado.h"
 #include "../comune/input.h"
 #include "../risorse/risorse.h"
 #include "faro.h"
@@ -11,20 +10,10 @@ static bool genera_combinazione_faro(Partita *p) {
     if (p == NULL) return false;
     for (int i = 0; i < 4; i++) {
         if (p->numeri[i] == 0) {
-            const unsigned int range = (unsigned int)RAND_MAX + 1U;
-            const unsigned int limite = range - range % 9U;
-            unsigned int valore;
-            do {
-                valore = (unsigned int)rand();
-            } while (valore >= limite);
-            p->numeri[i] = (int)(valore % 9U) + 1;
+            p->numeri[i] = tiraDado(9);
         }
     }
     return true;
-}
-
-void segreto_faro() { // Inizializza il generatore casuale una sola volta all'avvio.
-    srand(time(NULL));
 }
 
 bool verifica_requisiti_faro(const Partita *p) {

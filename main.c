@@ -2,6 +2,7 @@
 
 #include "src/partita/giornata.h"
 #include "src/eventi/faro.h"
+#include "src/comune/dado.h"
 #include "src/comune/input.h"
 #include "src/naufraghi/naufraghi.h"
 #include "src/partita/partita.h"
@@ -48,7 +49,7 @@ static Scelta_Menu menu_accampamento(const Partita *p) {
 }
 
 int main(void) {
-    segreto_faro();
+    inizializzaDado();
     Partita p;
     if (!inizializza_partita(&p)) {
         libera_squadra(&p.squadra);
@@ -91,7 +92,7 @@ int main(void) {
                 if (conferma == -1 || conferma == 1) {
                     p.stato_partita = PARTITA_ABBANDONATA;
                 } else if (conferma == 2) {
-                    /* Resta nella partita e torna al menu. */
+                    // Resta nella partita e torna al menu.
                 } else {
                     printf("Risposta non valida! Riprovare\n");
                 }
@@ -108,7 +109,7 @@ int main(void) {
             fase_sera(&p);
         }
 
-        /* Controlla la sconfitta dopo le azioni e gli eventuali effetti serali. */
+        // Controlla la sconfitta dopo le azioni e gli eventuali effetti serali.
         game_over(&p);
 
         if (p.stato_partita == PARTITA_VINTA) {

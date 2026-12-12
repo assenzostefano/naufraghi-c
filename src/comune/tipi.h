@@ -3,6 +3,8 @@
 
 #include <stdbool.h>
 
+#include "../mappa/mappa.h"
+
 typedef enum Stato_Partita {
     PARTITA_IN_CORSO,
     PARTITA_VINTA,
@@ -52,6 +54,7 @@ typedef struct Partita {
     Magazzino magazzino;
     Attrezzi attrezzi;
     Oggetti_Faro oggetti_faro;
+    Casella mappa[DIM_MAPPA][DIM_MAPPA];
 } Partita;
 
 #endif

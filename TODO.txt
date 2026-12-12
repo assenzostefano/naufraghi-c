@@ -6,8 +6,10 @@
 - [x] Inizializzare tutti e quattro gli slot di `numeri` a zero (corretto il precedente accesso fuori array).
 - [x] Mostrare menu dell'accampamento e riepilogo di giorno, naufraghi, risorse e oggetti del faro.
 - [x] Ripetere il ciclo mentre la partita è in corso e mostrare un messaggio quando lo stato diventa vinto o perso.
-- [ ] Collegare le azioni mancanti e invocare la missione finale quando il gestore della mappa raggiunge la casella Faro.
-- [x] Inizializzare il generatore casuale una volta all'avvio tramite `segreto_faro()`.
+- [x] Integrare la generazione della mappa di Lorenzo nella partita.
+- [x] Aggiungere un controller numerico provvisorio in `src/mappa/controllo_spedizione_temp.c/.h`, separato dai file originali di Lorenzo.
+- [ ] **TEMPORANEO:** eliminare `controllo_spedizione_temp.c/.h` e sostituire il collegamento in `giornata.c` con il controller WASD di Lorenzo appena sarà disponibile.
+- [x] Inizializzare il generatore casuale una volta all'avvio tramite `inizializzaDado()`.
 - [x] Correggere la generazione della combinazione: vengono inizializzate tutte e quattro le cifre quando si avvia la missione.
 - [x] Correggere `game_over`: controlla `p == NULL` e la squadra vuota; il giorno 30 resta giocabile e la fase serale di quel giorno determina la sconfitta.
 - [x] Controllare `game_over()` prima delle azioni e dopo azione/fase serale; la squadra assente causa sconfitta.
@@ -21,7 +23,7 @@
 - [x] Collegare al menu spedizione, raccolta, riposo, magazzino/squadra e laboratorio.
 - [x] Aggiungere `leggi_intero()` per distinguere numero, input non numerico e fine input.
 - [x] Usare `leggi_intero()` per la conferma di uscita e per le cifre della missione del faro; la conferma accetta 1 = sì e 2 = no.
-- [x] Racchiudere il corpo di `case USCITA` in `{ ... }` per la compatibilità con C11.
+- [x] Racchiudere il corpo di `case USCITA` in `{ ... }` per la compatibilità con C99.
 - [x] Mostrare nel menu gli attrezzi e il contenuto dettagliato degli oggetti del faro tramite le funzioni di visualizzazione utente.
 - [x] Il comando «torna all'accampamento» del laboratorio non consuma una giornata.
 
@@ -34,7 +36,7 @@
 - [x] Verificare che i risultati della raccolta corrispondano alla Tabella 1: 1 ferita −2 salute; 2 +2 legna; 3 +2 cibo; 4 +2 acqua; 5 +1 cibo e acqua; 6 +2 cibo e acqua.
 - [x] Verificare il bonus della sorgente: +4 acqua alla prima scoperta e +2 acqua complessive per ogni successiva azione di raccolta; aggiunta `scopri_sorgente()` per l'integrazione con la mappa.
 - [x] Applicare il regolamento: spedizione, raccolta e riposo consumano il giorno; magazzino, laboratorio ed uscita non lo consumano.
-- [ ] Integrare la selezione del naufrago con il modulo mappa e con le API definite dal responsabile della mappa.
+- [x] Collegare la selezione del naufrago al movimento numerico provvisorio su mappa.
 - [x] Verificare il limite del giorno 30: si può giocare il giorno 30; se il faro non è acceso, si perde al termine della sua fase serale.
 - [x] Gestire raccolta con squadra vuota o senza naufraghi idonei con messaggi espliciti; in entrambi i casi l'azione non consuma il giorno.
 
@@ -54,9 +56,10 @@
 - [x] Correggere il caso `p == NULL` in `gestisci_spedizione`: la funzione restituisce `false`.
 - [x] Gestire input non numerico, ID inesistente ed EOF nella selezione usando `leggi_intero()`.
 - [x] Distinguere lista vuota da fallimento di allocazione con `lista_naufraghi_spedizione_esito`.
-- [ ] Collegare movimento e destinazioni alle funzioni del modulo mappa (la gestione della mappa è fuori da questo modulo).
-- [ ] Implementare gli esiti delle destinazioni secondo le regole ufficiali e far rientrare il naufrago al campo.
-- [ ] Far avanzare la giornata solo quando il modulo mappa conferma una spedizione completata.
+- [x] Collegare movimento e destinazioni alla mappa tramite il controller numerico provvisorio.
+- [x] Implementare gli eventi di foresta, spiaggia, palude, sorgente e luoghi speciali in `src/eventi/eventi_terreni.c`.
+- [x] Collegare gli eventi implementati al movimento provvisorio e rientrare al campo dopo la spedizione.
+- [x] Far avanzare la giornata dopo la spedizione provvisoria completata.
 
 ## 6. Laboratorio e inventario — giornata.c, risorse.c, risorse.h
 - [x] Collegare il laboratorio al menu.
@@ -71,7 +74,7 @@
 - [x] Proteggere contatore naufraghi e prossimo ID; rifiutare nuove aggiunte prima che l'incremento superi il limite intero.
 - [x] Impedire overflow del giorno: il giorno 30 è giocabile; la sua fase serale conclude la partita senza incrementare oltre il limite.
 - [x] Rendere atomiche le operazioni di costruzione/preparazione; verificare prima la capacità prima della raccolta e della produzione serale.
-- [x] Gestire il tiro casuale in modo uniforme e inizializzare il generatore una volta all'avvio.
+- [x] Gestire il tiro casuale in modo uniforme in `src/comune/dado.c` e inizializzare il generatore una volta all'avvio.
 - [x] Rispettare la regola: il menu dell'accampamento non avvia direttamente il faro; la missione è esposta per l'arrivo alla casella Faro durante una spedizione.
 
 ## 7. Faro e vittoria — faro.c, faro.h
@@ -86,7 +89,7 @@
 - [x] Esporre la missione tramite `missione_faro()` per essere chiamata quando la mappa segnala l'arrivo alla casella Faro.
 - [x] Portare la partita a `PARTITA_VINTA` quando la combinazione è corretta.
 - [x] Consumare 10 legna solo se vengono esauriti tutti gli otto tentativi, come da regolamento.
-- [ ] Collegare `missione_faro()` al gestore della casella Faro nel modulo mappa (il modulo non è presente in questo checkout).
+- [x] Collegare `missione_faro()` al gestore della casella Faro nel controller provvisorio.
 
 ## 8. Squadra e memoria — naufraghi.c, naufraghi.h, tipi.h
 - [x] Lista dinamica con aggiunta/rimozione e identificativi mai riutilizzati.
@@ -106,13 +109,15 @@
 ## 10. Documentazione, compilazione e verifica
 - [x] Aggiornare README.md con compilazione, avvio, regole implementate e limiti del checkout.
 - [x] Rimuovere i TODO/commenti obsoleti nei sorgenti che dichiaravano mancanti raccolta, riposo e menu.
-- [ ] Compilare tutti i sorgenti con standard C scelto e warning attivi; in questo controllo non è stato trovato un compilatore `gcc`, `clang` o `cl` disponibile.
+- [x] Compilare tutti i sorgenti con GCC e C99; la mappa originale di Lorenzo produce warning per un helper non usato e coordinate non inizializzate secondo l'analisi statica.
 - [ ] Provare input non numerico/EOF, scelta menu fuori intervallo, risorse insufficienti, raccolta, laboratorio, riposo, morte, squadra vuota, giorno 30, spedizione e vittoria al faro.
+- [x] Provare avvio, mappa, menu, spedizione numerica, rientro e fase serale.
 
 ## Regole confrontate con il regolamento
 - [x] Quantità iniziali: quattro naufraghi a salute 10; 8 cibo, 8 acqua, zero legna/corda/infusi e nessun oggetto.
 - [x] Tabella 1 della raccolta e comportamento della sorgente.
 - [x] Effetti di riposo, infuso, rete e cisterna.
-- [ ] Regole di movimento, mappa, destinazioni e risultati delle spedizioni: la specifica è stata letta, ma il modulo mappa non è in questo checkout.
+- [ ] Verificare regole di movimento, visualizzazione ed eventi; il controller numerico è provvisorio e va sostituito con quello WASD.
+- [ ] Evento della tana del giaguaro e ottenimento della chiave: esclusi perché non implementati nel branch Nicola.
 - [x] Requisiti, tentativi e costo della missione del faro.
 - [x] Condizioni di vittoria/sconfitta e azioni che fanno avanzare il giorno.

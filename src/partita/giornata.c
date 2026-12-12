@@ -1,6 +1,8 @@
 #include "giornata.h"
 #include "../eventi/faro.h"
+#include "../comune/dado.h"
 #include "../comune/input.h"
+#include "../mappa/controllo_spedizione_temp.h"
 #include "../naufraghi/naufraghi.h"
 #include "../risorse/risorse.h"
 
@@ -8,17 +10,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>
-
-static int tiraDado(int max) { // da zero a max
-    if (max <= 0) return 0;
-    const unsigned int range = (unsigned int)RAND_MAX + 1U;
-    const unsigned int limite = range - range % (unsigned int)max;
-    unsigned int valore;
-    do {
-        valore = (unsigned int)rand();
-    } while (valore >= limite);
-    return (int)(valore % (unsigned int)max) + 1;
-}
 
 bool gestisci_laboratorio(Partita *p) {
     if (p == NULL) return false;
@@ -283,7 +274,5 @@ bool gestisci_spedizione(Partita *p) {
     Naufrago *scelto = scelta_naufrago(&p->squadra);
     if (scelto == NULL) return false;
 
-    /* La logica della mappa e delle destinazioni non è ancora implementata. */
-
-    return false;
+    return esegui_spedizione_temp(p, scelto);
 }

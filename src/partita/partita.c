@@ -20,6 +20,7 @@ bool inizializza_partita(Partita *p) {
     if (!inizializza_magazzino(&p->magazzino)) return false;
     if (!inizializza_attrezzi(&p->attrezzi)) return false;
     if (!inizializza_oggetti_faro(&p->oggetti_faro)) return false;
+    genera_mappa(p->mappa);
 
     for (int i = 0; i < 4; i++) {
         if (!aggiungi_naufrago(&p->squadra, 10)) {
