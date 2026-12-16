@@ -2,7 +2,7 @@
 #include "../eventi/faro.h"
 #include "../comune/dado.h"
 #include "../comune/input.h"
-#include "../mappa/controllo_spedizione_temp.h"
+#include "../mappa/controllo_spedizione.h"
 #include "../naufraghi/naufraghi.h"
 #include "../risorse/risorse.h"
 
@@ -274,5 +274,5 @@ bool gestisci_spedizione(Partita *p) {
     Naufrago *scelto = scelta_naufrago(&p->squadra);
     if (scelto == NULL) return false;
 
-    return esegui_spedizione_temp(p, scelto);
+    return esegui_spedizione_partita(p, scelto);
 }

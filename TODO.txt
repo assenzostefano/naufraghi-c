@@ -7,8 +7,8 @@
 - [x] Mostrare menu dell'accampamento e riepilogo di giorno, naufraghi, risorse e oggetti del faro.
 - [x] Ripetere il ciclo mentre la partita è in corso e mostrare un messaggio quando lo stato diventa vinto o perso.
 - [x] Integrare la generazione della mappa di Lorenzo nella partita.
-- [x] Aggiungere un controller numerico provvisorio in `src/mappa/controllo_spedizione_temp.c/.h`, separato dai file originali di Lorenzo.
-- [ ] **TEMPORANEO:** eliminare `controllo_spedizione_temp.c/.h` e sostituire il collegamento in `giornata.c` con il controller WASD di Lorenzo appena sarà disponibile.
+- [x] Integrare stampa mappa, rivelazione colline e rivelazione ricorsiva dei sentieri di Lorenzo.
+- [x] Integrare il controller WASD di Lorenzo in `src/mappa/controllo_spedizione.c/.h`, adattando l'interfaccia per partita e naufrago.
 - [x] Inizializzare il generatore casuale una volta all'avvio tramite `inizializzaDado()`.
 - [x] Correggere la generazione della combinazione: vengono inizializzate tutte e quattro le cifre quando si avvia la missione.
 - [x] Correggere `game_over`: controlla `p == NULL` e la squadra vuota; il giorno 30 resta giocabile e la fase serale di quel giorno determina la sconfitta.
@@ -36,7 +36,7 @@
 - [x] Verificare che i risultati della raccolta corrispondano alla Tabella 1: 1 ferita −2 salute; 2 +2 legna; 3 +2 cibo; 4 +2 acqua; 5 +1 cibo e acqua; 6 +2 cibo e acqua.
 - [x] Verificare il bonus della sorgente: +4 acqua alla prima scoperta e +2 acqua complessive per ogni successiva azione di raccolta; aggiunta `scopri_sorgente()` per l'integrazione con la mappa.
 - [x] Applicare il regolamento: spedizione, raccolta e riposo consumano il giorno; magazzino, laboratorio ed uscita non lo consumano.
-- [x] Collegare la selezione del naufrago al movimento numerico provvisorio su mappa.
+- [x] Collegare la selezione del naufrago al movimento WASD su mappa.
 - [x] Verificare il limite del giorno 30: si può giocare il giorno 30; se il faro non è acceso, si perde al termine della sua fase serale.
 - [x] Gestire raccolta con squadra vuota o senza naufraghi idonei con messaggi espliciti; in entrambi i casi l'azione non consuma il giorno.
 
@@ -56,10 +56,10 @@
 - [x] Correggere il caso `p == NULL` in `gestisci_spedizione`: la funzione restituisce `false`.
 - [x] Gestire input non numerico, ID inesistente ed EOF nella selezione usando `leggi_intero()`.
 - [x] Distinguere lista vuota da fallimento di allocazione con `lista_naufraghi_spedizione_esito`.
-- [x] Collegare movimento e destinazioni alla mappa tramite il controller numerico provvisorio.
+- [x] Collegare movimento e destinazioni alla mappa tramite il controller WASD.
 - [x] Implementare gli eventi di foresta, spiaggia, palude, sorgente e luoghi speciali in `src/eventi/eventi_terreni.c`.
-- [x] Collegare gli eventi implementati al movimento provvisorio e rientrare al campo dopo la spedizione.
-- [x] Far avanzare la giornata dopo la spedizione provvisoria completata.
+- [x] Collegare gli eventi implementati al movimento WASD e rientrare al campo dopo la spedizione.
+- [x] Far avanzare la giornata dopo la spedizione completata.
 
 ## 6. Laboratorio e inventario — giornata.c, risorse.c, risorse.h
 - [x] Collegare il laboratorio al menu.
@@ -117,7 +117,7 @@
 - [x] Quantità iniziali: quattro naufraghi a salute 10; 8 cibo, 8 acqua, zero legna/corda/infusi e nessun oggetto.
 - [x] Tabella 1 della raccolta e comportamento della sorgente.
 - [x] Effetti di riposo, infuso, rete e cisterna.
-- [ ] Verificare regole di movimento, visualizzazione ed eventi; il controller numerico è provvisorio e va sostituito con quello WASD.
+- [ ] Verificare regole di movimento, visualizzazione ed eventi del controller WASD.
 - [ ] Evento della tana del giaguaro e ottenimento della chiave: esclusi perché non implementati nel branch Nicola.
 - [x] Requisiti, tentativi e costo della missione del faro.
 - [x] Condizioni di vittoria/sconfitta e azioni che fanno avanzare il giorno.

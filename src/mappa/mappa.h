@@ -52,10 +52,7 @@ void stampa_mappa(Casella mappa[DIM_MAPPA][DIM_MAPPA],int pos_r, int pos_c, bool
 
 void rivela_collina(Casella mappa[DIM_MAPPA][DIM_MAPPA],int r, int c);
 
+void rivela_sentieri_ricorsivo(Casella mappa[DIM_MAPPA][DIM_MAPPA], int r, int c);
 void rivela_sentieri(Casella mappa[DIM_MAPPA][DIM_MAPPA], int r, int c);
-
-void esegui_spedizione(Casella mappa[DIM_MAPPA][DIM_MAPPA]);
-
-
 
 #endif
