@@ -1,17 +1,22 @@
+/**
+ * @file naufraghi.c
+ * @brief Gestione naufraghi
+*/
+
 #include "naufraghi.h"
 #include "../risorse/risorse.h"
 
-#include <limits.h>
+#include <limits.h> // TODO: Da rivedere
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-void inizializza_squadra(Squadra *p) {
-    if (p != NULL) {
-        p->testa = NULL;
-        p->coda = NULL;
-        p->numero_naufraghi = 0;
-        p->prossimo_naufrago = 1;
+void inizializza_squadra(Squadra *s) {
+    if (s != NULL) {
+        s->testa = NULL;
+        s->coda = NULL;
+        s->numero_naufraghi = 0;
+        s->prossimo_naufrago = 1;
     }
 }
 
@@ -30,7 +35,7 @@ void libera_squadra(Squadra *s) {
     s->numero_naufraghi = 0;
 }
 
-bool aggiungi_naufrago(Squadra *s, int salute) {
+bool aggiungi_naufrago(Squadra *s, const int salute) {
     if (s == NULL) return false;
 
     if (salute > 10 || salute < 0) return false;
@@ -60,7 +65,7 @@ bool aggiungi_naufrago(Squadra *s, int salute) {
     return true;
 }
 
-bool rimuovi_naufrago(Squadra *s, int identificativo) {
+bool rimuovi_naufrago(Squadra *s, const int identificativo) {
     // s == NULL (Non abbiamo una squadra valida), s->testa == NULL (La squadra esiste ma non ci sono naufraghi)
     if (s == NULL || s->testa == NULL) return false;
 
@@ -90,7 +95,7 @@ bool rimuovi_naufrago(Squadra *s, int identificativo) {
     return true;
 }
 
-Naufrago *trova_naufrago(Squadra *s, int identificativo) {
+Naufrago *trova_naufrago(Squadra *s, const int identificativo) {
     if (s == NULL) return NULL;
 
     for (Naufrago *corrente = s->testa;
@@ -101,6 +106,31 @@ Naufrago *trova_naufrago(Squadra *s, int identificativo) {
 
     return NULL;
 }
+
+/**
+ * @brief Consuma cibo e acqua per un naufrago e aggiorna la sua salute.
+ *
+ * Tenta di consumare una unità di cibo e una di acqua del magazzino.
+ * Per ogni risorsa che non può essere consumata, riduce la salute del
+ * naufrago di 2 punti. La salute non può scendere sotto zero.
+ *
+ * @param[in, out] p Magazzino da cui consumare cibo e acqua.
+ * @param[in, out] n Naufrago la cui salute viene aggiornata.
+ *
+ * @retval true Il naufrago ha ancora salute maggiore di zero.
+ * @retval false Il naufrago ha raggiunto salute zero.
+ *
+ * @pre @p p e @p n devono essere puntatori validi.
+ * @pre La salute di @p n deve essere non negativa.
+ *
+ * @note Se @p p è @c NULL, il consumo di entrambe le risorse fallisce
+ *       e la salute di @p n viene ridotta di 4 punti.
+ *
+ * @warning Se @p n è @c NULL, la funzione non è sicura: deferenzia
+ *          il puntatore. Il chiamante deve passare un naufrago valido.
+ *
+ * @see gestisci_consumo_squadra()
+*/
 
 static bool consuma_risorse_naufrago(Magazzino *p, Naufrago *n) { // PRIVATE
     bool cibo = consuma_cibo(p, 1);
@@ -121,6 +151,19 @@ static bool consuma_risorse_naufrago(Magazzino *p, Naufrago *n) { // PRIVATE
 
     return true; // VIVO
 }
+
+/**
+ * @brief Recupera la salute di un naufrago.
+ *
+ * Aumenta di 3 punti la salute del naufrago,
+ * massimo di 10.
+ *
+ * @param[in, out] n Naufrago a cui ripristinare la salute.
+ * @retval true La salute è stata aggiornata.
+ * @retval false @p n è @c NULL; in questo caso la salute non viene modificata.
+ *
+ * @see gestisci_riposo_squadra()
+*/
 
 static bool recupera_salute_naufrago(Naufrago *n) { // PRIVATE
     if (n == NULL) return false;

@@ -6,6 +6,27 @@
 #include "../risorse/risorse.h"
 #include "faro.h"
 
+/**
+ * @file faro.c
+ * @brief Gestione faro
+*/
+
+/**
+ * @brief Genera i numeri mancanti della combinazione del faro.
+ *
+ * Per ogni elemento di @p p->numeri che vale @c 0, genera una cifra
+ * da 1 a 9 e la salva nella posizione corrispondente. Gli elementi
+ * già diversi da zero non vengono modificati.
+ *
+ * @param[in, out] p Partita in cui salvare la combinazione.
+ * @retval true La combinazione è stata generata.
+ * @retval false @p p è @c NULL.
+ *
+ * @pre @p p->numeri deve contenere almeno 4 elementi.
+ *
+ * @see missione_faro()
+*/
+
 static bool genera_combinazione_faro(Partita *p) {
     if (p == NULL) return false;
     for (int i = 0; i < 4; i++) {
@@ -25,6 +46,24 @@ bool verifica_requisiti_faro(const Partita *p) {
     }
     return false;
 }
+
+/**
+ * @brief Confronta il tentativo con la combinazione segreta.
+ *
+ * Conta quante cifre sono corrette e nella posizione esatta e quante
+ * sono corrette ma in una posizione diversa. Ogni cifra viene conteggiata
+ * al massimo una volta, anche in presenza di duplicati.
+ *
+ * @param[in] segreto Combinazione corretta di 4 cifre.
+ * @param[in] utente Combinazione inserita dal giocatore.
+ * @param[out] posto_giusto Numero di cifre corrette nella posizione esatta.
+ * @param[out] posto_sbagliato Numero di cifre corrette nella posizione errata.
+ *
+ * @pre @p segreto e @p utente devono puntare ciascuno ad almeno 4 interi.
+ * @pre @p posto_giusto e @p posto_sbagliato devono essere puntatori validi.
+ *
+ * @see sequenza_indovinata()
+*/
 
 // TODO: Da rivedere
 static void controlla_tentativo(const int segreto[], const int utente[], int *posto_giusto, int *posto_sbagliato) {
@@ -58,6 +97,36 @@ static void controlla_tentativo(const int segreto[], const int utente[], int *po
     }
 }
 
+/**
+ * @brief Acquisisce dal giocatore le quattro cifre del tentativo.
+ *
+ * Legge quattro interi, ciascuno compreso tra 1 e 9, e li salva
+ * nell'array fornito. Se l'input termina durante la lettura, interrompe
+ * l'acquisizione e restituisce @c false.
+ *
+ * @param[out] numeri_utente Array di almeno 4 interi in cui salvare
+ *                           le cifre inserite.
+ * @retval true Sono state acquisite tutte e quattro le cifre.
+ * @retval false L'input è terminato prima del completamento.
+ *
+ * @pre @p numeri_utente deve puntare ad almeno 4 interi.
+ *
+ * @par Esempio
+ * @code{.c}
+ * int tentativo[4];
+ *
+ * if (output_numeri(tentativo)) {
+ *     printf("Tentativo acquisito: %d %d %d %d\n",
+ *            tentativo[0], tentativo[1],
+ *            tentativo[2], tentativo[3]);
+ * } else {
+ *     printf("Inserimento interrotto\n");
+ * }
+ * @endcode
+ *
+ * @see missione_faro()
+*/
+
 static bool output_numeri(int numeri_utente[4]) {
     for (int i = 0; i < 4; i++) {
         int input;
@@ -82,6 +151,39 @@ static bool output_numeri(int numeri_utente[4]) {
 
     return true;
 }
+
+/**
+ * @brief Verifica se il tentativo corrisponde alla combinazione segreta.
+ *
+ * Confronta le quattro cifre del tentativo con la combinazione salvata
+ * in @p p. Se sono tutte corrette e nella posizione esatta, imposta lo
+ * stato della partita a @c PARTITA_VINTA.
+ *
+ * @param[in, out] p Partita contenente la combinazione segreta e il cui
+ *                   stato viene aggiornato in caso di vittoria.
+ * @param[in] numeri_utente Array di almeno 4 interi con il tentativo.
+ * @retval true Il tentativo è corretto e la partita viene impostata come vinta.
+ * @retval false Il tentativo non è corretto.
+ *
+ * @pre @p p deve essere valido e contenere una combinazione di 4 cifre.
+ * @pre @p numeri_utente deve puntare ad almeno 4 interi.
+ *
+ * @par Esempio
+ * @code{.c}
+ * Partita partita = {0};
+ * partita.numeri[0] = 1;
+ * partita.numeri[1] = 2;
+ * partita.numeri[2] = 3;
+ * partita.numeri[3] = 4;
+ *
+ * int tentativo[4] = {1, 2, 3, 4};
+ * if (sequenza_indovinata(&partita, tentativo)) {
+ *     printf("Combinazione indovinata!\n");
+ * }
+ * @endcode
+ *
+ * @see controlla_tentativo(), missione_faro()
+*/
 
 static bool sequenza_indovinata(Partita *p, int numeri_utente[4]) {
     // TODO: Da rivedere

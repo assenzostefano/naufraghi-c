@@ -1,3 +1,8 @@
+/**
+* @file input.c
+ * @brief Gestione input utente
+*/
+
 #include "input.h"
 
 #include <stdio.h>

@@ -8,6 +8,7 @@
     <option name="/Default/CodeEditing/TypingAssist/VirtualSpaceOnEnter/@EntryValue" value="false" type="bool" />
     <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
     <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/LiveTemplatesHousekeeping/HotspotSessionHintIsShown/@EntryValue" value="true" type="bool" />
     <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
   </component>
   <component name="CMakeProjectFlavorService">
@@ -21,14 +22,15 @@
   <component name="ChangeListManager">
     <list default="true" id="00baf294-9d1c-4f6c-9738-8b600197a3a1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TODO.txt" beforeDir="false" afterPath="$PROJECT_DIR$/TODO.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/naufraghi" beforeDir="false" afterPath="$PROJECT_DIR$/naufraghi" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mappa/controllo_spedizione_temp.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mappa/controllo_spedizione_temp.h" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mappa/mappa.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/mappa/mappa.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/mappa/mappa.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/mappa/mappa.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/Doxyfile" beforeDir="false" afterPath="$PROJECT_DIR$/docs/Doxyfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/comune/input.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/comune/input.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/comune/input.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/comune/input.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/eventi/faro.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/eventi/faro.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/eventi/faro.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/eventi/faro.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/naufraghi/naufraghi.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/naufraghi/naufraghi.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/naufraghi/naufraghi.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/naufraghi/naufraghi.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/partita/giornata.c" beforeDir="false" afterPath="$PROJECT_DIR$/src/partita/giornata.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/partita/giornata.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/partita/giornata.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -75,61 +77,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.218041918365077" />
-      <entry key="MS500" value="4.023976323576804" />
-      <entry key="S2" value="4.721194481365593" />
-      <entry key="S5" value="4.885319038389037" />
-      <entry key="S10" value="4.942117589301898" />
-      <entry key="S30" value="4.9828032937737765" />
-      <entry key="S60" value="5.0956809803690515" />
-      <entry key="M2" value="5.738744549797135" />
-      <entry key="M5" value="7.880837399400995" />
-      <entry key="M10" value="10.983911410191372" />
-      <entry key="M15" value="14.05030335918825" />
-      <entry key="M30" value="23.43454529211148" />
-      <entry key="H1" value="66.916049824977" />
-      <entry key="H2" value="303.21770787477925" />
-      <entry key="H4" value="913.8884110033316" />
-      <entry key="D1" value="4100.5217073993" />
-      <entry key="W1" value="7217.7606405444485" />
+      <entry key="MS100" value="1.0034270252999549" />
+      <entry key="MS500" value="1.6871603133985142" />
+      <entry key="S2" value="4.121551620998388" />
+      <entry key="S5" value="5.910497139611199" />
+      <entry key="S10" value="6.829116393571545" />
+      <entry key="S30" value="7.598354680838446" />
+      <entry key="S60" value="8.691721147820541" />
+      <entry key="M2" value="14.80050813578122" />
+      <entry key="M5" value="58.04992790990786" />
+      <entry key="M10" value="199.28664568505394" />
+      <entry key="M15" value="396.99516167699306" />
+      <entry key="M30" value="1123.831792749388" />
+      <entry key="H1" value="2350.046261297458" />
+      <entry key="H2" value="3743.4882368885897" />
+      <entry key="H4" value="5164.377198827836" />
+      <entry key="D1" value="9495.765842340134" />
+      <entry key="W1" value="13123.642657790953" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="3.7325618020391274E-121" />
-      <entry key="S60" value="6.109469536743028E-61" />
-      <entry key="M2" value="7.816309574696889E-31" />
-      <entry key="M5" value="9.061713993726829E-13" />
-      <entry key="M10" value="9.614423100563258E-7" />
-      <entry key="M15" value="1.0484935353408506E-4" />
-      <entry key="M30" value="0.018876829479967345" />
-      <entry key="H1" value="0.6258399790615026" />
-      <entry key="H2" value="6.090432265165931" />
-      <entry key="H4" value="22.23962967790896" />
-      <entry key="D1" value="105.72401255573538" />
-      <entry key="W1" value="180.2484005878438" />
+      <entry key="S5" value="2.1751991871203392E-290" />
+      <entry key="S10" value="1.4748556495885289E-145" />
+      <entry key="S30" value="5.28389354333021E-49" />
+      <entry key="S60" value="7.336318304463712E-25" />
+      <entry key="M2" value="9.34783194653592E-13" />
+      <entry key="M5" value="2.070360500999751E-5" />
+      <entry key="M10" value="0.006282049998144287" />
+      <entry key="M15" value="0.0431684411329738" />
+      <entry key="M30" value="0.32411028811005604" />
+      <entry key="H1" value="1.074932384131504" />
+      <entry key="H2" value="3.798504072436605" />
+      <entry key="H4" value="15.026547822132585" />
+      <entry key="D1" value="99.49315889712189" />
+      <entry key="W1" value="181.67544805998483" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.163974183400024" />
-      <entry key="MS500" value="4.004109223463171" />
-      <entry key="S2" value="4.715321520044606" />
-      <entry key="S5" value="4.882883895279062" />
-      <entry key="S10" value="4.940885119439629" />
-      <entry key="S30" value="4.982388899902995" />
-      <entry key="S60" value="5.095468592887242" />
-      <entry key="M2" value="5.73862362856853" />
-      <entry key="M5" value="7.880770613084494" />
-      <entry key="M10" value="10.9838643834876" />
-      <entry key="M15" value="14.050362013951295" />
-      <entry key="M30" value="23.45327245439561" />
-      <entry key="H1" value="67.54054361271315" />
-      <entry key="H2" value="309.30303112584073" />
-      <entry key="H4" value="936.1196332671603" />
-      <entry key="D1" value="4206.238631269586" />
-      <entry key="W1" value="7398.007216761252" />
+      <entry key="MS100" value="0.94280435986092" />
+      <entry key="MS500" value="1.6684212711741306" />
+      <entry key="S2" value="4.110895949119836" />
+      <entry key="S5" value="5.904387552541277" />
+      <entry key="S10" value="6.825578732818811" />
+      <entry key="S30" value="7.597038601637116" />
+      <entry key="S60" value="8.690946333436058" />
+      <entry key="M2" value="14.799756093838345" />
+      <entry key="M5" value="58.04725277263833" />
+      <entry key="M10" value="199.28619104633685" />
+      <entry key="M15" value="397.0281790265697" />
+      <entry key="M30" value="1124.1391845492174" />
+      <entry key="H1" value="2351.1017254119147" />
+      <entry key="H2" value="3747.2690769131914" />
+      <entry key="H4" value="5179.3884270645385" />
+      <entry key="D1" value="9595.250294998026" />
+      <entry key="W1" value="13305.315965613365" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -147,36 +149,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;C/C++ File.stefano.c.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;CidrDebugProfileConversion262&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;stefano&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/assen/Documents/GitHub/naufraghi-c&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.ai&quot;,
-    &quot;settings.editor.splitter.proportion&quot;: &quot;0.310559&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "C/C++ File.stefano.c.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "CidrDebugProfileConversion262": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "stefano",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/assen/Documents/GitHub/naufraghi-c",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.air.settings.sessionView",
+    "settings.editor.splitter.proportion": "0.310559"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\assen\Documents\GitHub\naufraghi-c\docs" />
