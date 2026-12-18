@@ -1,3 +1,8 @@
+/**
+ * @file controllo_spedizione.c
+ * @brief Gestione controllo spedizioni
+*/
+
 #include "controllo_spedizione.h"
 
 #include "../eventi/eventi_terreni.h"
@@ -6,10 +11,31 @@
 
 #include <stdio.h>
 
+/**
+ * @brief Verifica se una posizione rientra nei limiti della mappa.
+ *
+ * @param[in] riga Indice di riga da verificare.
+ * @param[in] colonna Indice di colonna da verificare.
+ * @retval true Entrambi gli indici sono compresi tra @c 0 e
+ *              @c DIM_MAPPA - 1.
+ * @retval false Almeno un indice è fuori dai limiti.
+*/
 static bool dentro_mappa(int riga, int colonna) {
     return riga >= 0 && riga < DIM_MAPPA && colonna >= 0 && colonna < DIM_MAPPA;
 }
 
+/**
+ * @brief Mostra la mappa con le informazioni della spedizione.
+ *
+ * Stampa il giorno, il numero di passi e, se presente, i dati del naufrago.
+ * Poi mostra la mappa evidenziando la posizione corrente.
+ *
+ * @param[in] p Partita da cui leggere il giorno e la mappa.
+ * @param[in] riga Riga della posizione corrente.
+ * @param[in] colonna Colonna della posizione corrente.
+ * @param[in] passi Numero di passi compiuti nella spedizione.
+ * @param[in] n Naufrago in spedizione, oppure @c NULL.
+*/
 static void stampa_mappa_spedizione(const Partita *p, int riga, int colonna,
     int passi, const Naufrago *n) {
     printf("Mappa dell'isola - Giorno %d | %d passi", p->giorno, passi);
@@ -18,12 +44,41 @@ static void stampa_mappa_spedizione(const Partita *p, int riga, int colonna,
     stampa_mappa(p->mappa, riga, colonna, true);
 }
 
+/**
+ * @brief Verifica se un luogo speciale richiede ancora un oggetto.
+ *
+ * Il relitto è incompleto se manca l'olio della lampada; la grotta è
+ * incompleta se manca la lente del faro. Per gli altri terreni restituisce
+ * @c false.
+ *
+ * @param[in] p Partita da cui leggere gli oggetti del faro.
+ * @param[in] tipo Tipo di terreno da verificare.
+ * @retval true Il luogo è un relitto o una grotta e manca il relativo oggetto.
+ * @retval false Il luogo non è uno di questi, oppure l'oggetto è disponibile.
+*/
 static bool luogo_speciale_incompleto(const Partita *p, TipoTerreno tipo) {
     if (tipo == RELITTO) return !p->oggetti_faro.olio_lampada;
     if (tipo == GROTTA) return !p->oggetti_faro.lente_faro;
     return false;
 }
 
+/**
+ * @brief Gestisce l'ingresso in una casella durante la spedizione.
+ *
+ * In base al terreno, aggiorna lo stato della casella e attiva l'evento
+ * associato. Per il faro verifica i requisiti e, se possibile, avvia la
+ * missione e segnala la fine della spedizione tramite
+ * @p spedizione_finita. Restituisce l'esito dell'evento attivato.
+ *
+ * @param[in, out] p Partita in cui si svolge la spedizione.
+ * @param[in, out] n Naufrago che esplora la casella.
+ * @param[in] riga Riga della casella da gestire.
+ * @param[in] colonna Colonna della casella da gestire.
+ * @param[out] spedizione_finita Indirizzo del flag impostato a @c true
+ *                                se la missione del faro termina la spedizione.
+ * @return Esito dell'evento attivato, per esempio continuazione, morte del
+ *         naufrago o errore.
+*/
 static EsitoEvento risolvi_casella(Partita *p, Naufrago *n,
     int riga, int colonna, bool *spedizione_finita) {
     Casella *casella = &p->mappa[riga][colonna];

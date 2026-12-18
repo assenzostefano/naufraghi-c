@@ -1,9 +1,37 @@
+/**
+ * @file risorse.c
+ * @brief Gestione risorse
+*/
+
 #include "risorse.h"
 
 #include <limits.h>
 #include <stddef.h>
 #include <stdio.h>
 
+/**
+ * @brief Aggiunge o sottrae una quantità da un totale.
+ *
+ * Modifica il valore puntato da @p totale. L'operazione fallisce se il
+ * puntatore è @c NULL, la quantità non è positiva, il totale è negativo,
+ * l'aggiunta causerebbe un overflow oppure il totale non basta per la
+ * sottrazione.
+ *
+ * @param[in, out] totale Valore da modificare.
+ * @param[in] quantita Quantità positiva da aggiungere o sottrarre.
+ * @param[in] aggiunta Se @c true aggiunge la quantità; se @c false la sottrae.
+ * @retval true La modifica è stata applicata.
+ * @retval false I parametri non sono validi o l'operazione non è possibile.
+ *
+ * @par Esempio
+ * @code{.c}
+ * int legna = 3;
+ *
+ * if (modifica_quantita(&legna, 2, false)) {
+ *     printf("Legna rimasta: %d\n", legna);
+ * }
+ * @endcode
+*/
 static bool modifica_quantita(int *totale, int quantita, bool aggiunta) {
     if (totale == NULL || quantita <= 0 || *totale < 0) return false;
 
@@ -18,6 +46,23 @@ static bool modifica_quantita(int *totale, int quantita, bool aggiunta) {
     return true;
 }
 
+/**
+ * @brief Imposta il valore di un flag booleano.
+ *
+ * Scrive @p valore nel flag indicato.
+ *
+ * @param[out] flag Flag da impostare.
+ * @param[in] valore Valore da assegnare al flag.
+ * @retval true Il flag è stato impostato.
+ * @retval false @p flag è @c NULL.
+ *
+ * @par Esempio
+ * @code{.c}
+ * bool rete_pesci = false;
+ *
+ * imposta_flag(&rete_pesci, true);
+ * @endcode
+*/
 static bool imposta_flag(bool *flag, bool valore) {
     if (flag == NULL) return false;
     *flag = valore;

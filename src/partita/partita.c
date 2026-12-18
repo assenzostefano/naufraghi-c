@@ -1,3 +1,8 @@
+/**
+ * @file partita.c
+ * @brief Gestione partita
+*/
+
 #include "partita.h"
 
 #include "../risorse/risorse.h"

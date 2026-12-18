@@ -1,3 +1,8 @@
+/**
+ * @file giornata.c
+ * @brief Gestione giornata
+*/
+
 #include "giornata.h"
 #include "../eventi/faro.h"
 #include "../comune/dado.h"
@@ -226,6 +231,18 @@ bool fase_sera(Partita *p) {
     return true;
 }
 
+/**
+ * @brief Mostra e acquisisce la scelta di un naufrago idoneo alla spedizione.
+ *
+ * Elenca gli ID e la salute dei naufraghi candidati, poi chiede al giocatore
+ * di selezionarne uno tramite ID. Libera la lista temporanea dei candidati
+ * prima di restituire il risultato.
+ *
+ * @param[in] s Squadra da cui selezionare un naufrago.
+ * @return Puntatore al naufrago selezionato, oppure @c NULL se non ci sono
+ *         candidati, la scelta non è valida o non è possibile preparare la
+ *         lista dei candidati.
+*/
 static Naufrago *scelta_naufrago(Squadra *s) {
     Candidato *candidati = NULL;
     if (!lista_naufraghi_spedizione_esito(s, &candidati)) {

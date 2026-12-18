@@ -1,3 +1,8 @@
+/**
+ * @file controllo_spedizione.c
+ * @brief Gestione controllo spedizioni
+*/
+
 #include <stdio.h>
 
 #include "src/partita/giornata.h"
