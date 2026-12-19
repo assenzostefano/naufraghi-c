@@ -155,7 +155,26 @@ scelta_valida=true; //numero tra 1 e 3
 
             }else{
 
-            printf("--Grazie di aver giocato! Alla prossima partita!-- \n");
+                 char scelta1;
+
+        do {
+          printf("Stai lasciando l'isola, perderai i tuoi progressi.\n Sei sicuro di procedere? [S/N]: ");
+
+         scanf(" %c", &scelta1);
+
+        if (scelta1 != 'S' && scelta1 != 's' && scelta1 != 'N' && scelta1 != 'n') {
+
+        printf("\nErrore: inserisci la lettera 'S' oppure la lettera  'N'.\n");
+
+        }
+
+       } while (scelta1 != 'S' && scelta1 != 's' && scelta1 != 'N' && scelta1 != 'n');
+
+      if (scelta1=='S' || scelta1=='s') {
+
+    printf("--Grazie di aver giocato! Alla prossima partita!-- \n");
+
+} 
 
             }
 
@@ -165,7 +184,26 @@ scelta_valida=true; //numero tra 1 e 3
 
             if (sblocca_trucco == true) {
 
-            printf("--Grazie di aver giocato! Alla prossima partita!-- \n");
+                char scelta2;
+
+        do {
+          printf("Stai lasciando l'isola, perderai i tuoi progressi.\n Sei sicuro di procedere? [S/N]: ");
+
+         scanf(" %c", &scelta2);
+
+        if (scelta2 != 'S' && scelta2 != 's' && scelta2 != 'N' && scelta2 != 'n') {
+
+        printf("\nErrore: inserisci la lettera 'S' oppure la lettera  'N'.\n");
+
+        }
+
+       } while (scelta2 != 'S' && scelta2 != 's' && scelta2 != 'N' && scelta2 != 'n');
+
+      if (scelta2=='S' || scelta2=='s') {
+
+    printf("--Grazie di aver giocato! Alla prossima partita!-- \n");
+
+} 
 
             } else {
 
